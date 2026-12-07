@@ -278,7 +278,7 @@
     box-shadow: inset 0 0 0 1px rgb(39 142 165 / 22%);
 }
 
-.chat-page .chat-rail-history {
+.chat-page #previous_chat {
     display: none;
     gap: 0.15rem;
     margin-top: 1.15rem;
@@ -286,7 +286,7 @@
     border-top: 1px solid #203249;
 }
 
-.chat-page .chat-rail.is-open .chat-rail-history {
+.chat-page .chat-rail.is-open #previous_chat {
     display: flex;
 }
 
@@ -376,6 +376,11 @@
     border-radius: 1.35rem;
     background: linear-gradient(145deg, #17374b, #0b1b31 72%);
     box-shadow: 0 0 34px rgb(39 142 165 / 18%), inset 0 1px rgb(179 238 244 / 10%);
+}
+
+.chat-welcome-logo img {
+    width: 3.9rem;
+    height: 3.9rem;
 }
 
 .chat-welcome h1 {
@@ -762,6 +767,14 @@
     .chat-message-bubble {
         padding-inline: 0.78rem;
         font-size: 0.9rem;
+    }
+
+    .chat-new-button, .chat-tool-button, .chat-send-button {
+        min-height: 2.75rem;
+    }
+
+    .chat-send-button {
+        width: 2.75rem;
     }
 
     .chat-composer-hint {
