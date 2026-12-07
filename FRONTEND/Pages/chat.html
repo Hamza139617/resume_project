@@ -1,225 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>Paidagogos</title>
-        <meta name="description" content="The first page where the interaction is going to be happening between the user and the study assistant">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link href="../Css/output.css" rel="stylesheet">
-        <link rel="icon" type="image/svg+xml" href="../Assets/favicon_3.png">
-        <link rel="stylesheet" href="../Css/Pages_Css/chat.css">
+<head>
+    <meta charset="UTF-8">
+    <title>Paidagogos · Chat</title>
+    <meta name="description" content="Chat with Paidagogos, your study assistant.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#030b1a">
+    <link rel="icon" type="image/png" href="../Assets/favicon_3.png">
+    <link rel="stylesheet" href="../Css/output.css">
+    <link rel="stylesheet" href="../Css/Pages_Css/chat.css">
+</head>
+<body class="chat-page">
+    <aside id="sidebar" class="chat-rail" aria-label="Workspace">
+        <div class="chat-rail-top">
+            <div class="chat-rail-brand flex items-center gap-3">
+                <button type="button" id="logo-btn" aria-label="Toggle workspace navigation" aria-controls="sidebar" aria-expanded="false">
+                    <img src="../Assets/logo.svg" alt="" width="32" height="32">
+                </button>
+                <span class="nav-text text-hidden">Paidagogos</span>
+            </div>
 
-        <style>
-
-            
-            #sidebar{
-                transition: width 0.3s ease, transform 0.3s ease;
-                transform-origin: left center;
-            }
-
-            #sidebar.is-open{
-                animation: pop 0.35s ease;
-                width: 14rem;
-            }
-
-            @keyframes pop {
-                0% { transform: scale(1);}
-                50% {transform: scale(1);}
-                100% {transform: scale(1);}
-            }
-
-        </style>
-    </head>
-    <body>
-        <header></header>
-
-        <main class="min-h-screen flex flex-row bg-b-navy">
-
-            <!-- ===== navbar sectiobn ===== -->
-            <section id="sidebar" class="w-14 z-20 h-screen fixed top-0 left-0 flex flex-col justify-between 
-                     bg-primary border-r border-teal/10 py-6">
-                
-                
-                <div>
-                    <div class="flex items-center gap-2 px-1 mb-8">
-                        <div id="logo-btn" class="w-12 h-12 rounded-lg  flex items-center justify-center navbar-animation ">
-                            <img src="../Assets/logo.svg" alt="logo" class=" w-full h-full">
-                        </div>
-                        <span class="text-body-text font-semibold text-lg nav-text text-hidden ">Paidagogos</span>
-                    </div>
-
-                    <nav class="flex flex-col gap-1">
-                        <a href="chat.html" class="flex items-center gap-3 px-3 py-2 rounded-lg 
-                                           bg-teal/10 text-body-text text-sm font-medium">
-                            <svg class="w-4 h-4 text-mint" fill="none" viewBox="0 0 24 24" 
-                                 stroke="currentColor" stroke-width="1.8">
-                                <path stroke-linecap="round" stroke-linejoin="round" 
-                                      d="M8 10h8M8 14h5M21 12c0 4.97-4.03 9-9 9-1.5 0-2.9-.37-4.15-1.02L3 21l1.05-3.68A8.96 8.96 0 013 12c0-4.97 4.03-9 9-9s9 4.03 9 9z" />
-                            </svg>
-                            <div class=" nav-text text-hidden ">Chat</div>
-                        </a>
-                        <a href="history.html" class="flex items-center gap-3 px-3 py-2 rounded-lg 
-                                           text-secondary-text hover:bg-teal/10 hover:text-body-text 
-                                           text-sm font-medium transition-colors">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" 
-                                 stroke="currentColor" stroke-width="1.8">
-                                <path stroke-linecap="round" stroke-linejoin="round" 
-                                      d="M12 6v6l4 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            <div class=" nav-text text-hidden ">History</div>
-                        </a>
-                                    <a href="../index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg 
-                                           text-secondary-text hover:bg-teal/10 hover:text-body-text 
-                                           text-sm font-medium transition-colors">
-
-                <svg class="w-4 h-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="1.8">
-
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M3 10.5L12 3l9 7.5M5.5 9v10.5h13V9M9.5 19.5v-6h5v6"
-                    />
-
-                </svg>
-
-                <div class="nav-text text-hidden">
-                    Home
-                </div>
-
-            </a>
-                        <div  id="newChatButton" class="flex items-center gap-3 px-3 py-2 rounded-lg 
-                                           text-secondary-text hover:bg-teal/10 hover:text-body-text 
-                                           text-sm  transition-colors">
-                            <div class="text-[20px] font-medium">+</div>
-                            <div class=" nav-text text-hidden font-medium">New</div>
+            <nav class="chat-rail-nav flex flex-col" aria-label="Main navigation">
+                <a href="chat.html" class="chat-rail-link" aria-current="page" aria-label="Chat" title="Chat">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M8 10h8m-8 4h5m8-2a9 9 0 0 1-9 9 9 9 0 0 1-4.1-1L3 21l1.1-4.7A9 9 0 1 1 21 12Z"/>
+                    </svg>
+                    <span class="nav-text text-hidden">Chat</span>
+                </a>
+                <a href="history.html" class="chat-rail-link" aria-label="History" title="History">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                    </svg>
+                    <span class="nav-text text-hidden">History</span>
+                </a>
+                <a href="../index.html" class="chat-rail-link" aria-label="Home" title="Home">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="m3 10.5 9-7.5 9 7.5M5 9v11h5v-6h4v6h5V9"/>
+                    </svg>
+                    <span class="nav-text text-hidden">Home</span>
+                </a>
+            </nav>
+            <div id="previous_chat" class="chat-rail-history" aria-label="Recent chats" inert></div>
         </div>
-                        <div id="previous_chat">
-                            
 
-                        </div>
-                    </nav>
-                </div>
-
-                <!--showing user his id and all that-->
-                <div class="flex items-center gap-3 px-1 py-2 rounded-lg hover:bg-teal/10 transition-colors">
-                    <div class="w-8 h-8 rounded-full bg-teal flex items-center justify-center 
-                                text-body-text text-sm font-semibold">
-                        H
-                    </div>
-                    <span class="text-body-text text-sm font-medium nav-text text-hidden ">Hamza</span>
-                </div>
-            </section>
-
-            <div id="sidebarOverlay" class="fixed inset-0 bg-b-navy/70 z-10"></div>
-
-            <!-- ===== CHAT AREA ===== -->
-            <section class="z-0 flex flex-1 flex-col h-screen ml-14">
-
-                <!-- greeting / message scroll area -->
-                <div id="chatArea" class="   flex-1 overflow-y-auto flex flex-col justify-start items-center px-6">
-                    <div id="greeting" class="text-center">
-                        <h1 class="text-3xl md:text-4xl font-semibold text-body-text mb-2">
-                            Good to see you, <span class="text-mint">Hamza</span>
-                        </h1>
-                        <p class="text-secondary-text text-sm md:text-base">
-                            What are we studying today?
-                        </p>
-                    </div>
-
-
-                    
-               
-                </div>
-
-                <!-- search / chat input bar -->
-                <div class="w-full px-4 pb-6 pt-2">
-                    <div class="w-full max-w-3xl mx-auto">
-                        <form id = "searchForm" class="flex items-center gap-3 bg-primary border border-teal/20 rounded-2xl px-4 py-3 
-                                     focus-within:border-mint/60 focus-within:shadow-[0_0_0_3px_rgba(33,230,193,0.15)] 
-                                     transition-all duration-200">
-                            
-<div class="relative shrink-0">
-    <button
-        type="button"
-        id="toolsButton"
-        aria-expanded="false"
-        aria-haspopup="true"
-        class="w-8 h-8 flex items-center justify-center rounded-full text-secondary-text
-               hover:bg-teal/10 hover:text-mint transition-colors duration-200
-               focus:outline-none focus:ring-2 focus:ring-mint/40"
-    >
-        <svg id="toolsButtonIcon" xmlns="http://www.w3.org/2000/svg"
-             class="w-5 h-5 transition-transform duration-300 ease-out"
-             fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
-        </svg>
-    </button>
-
-    <div
-        id="toolsMenu"
-        class="absolute bottom-full left-0 mb-3 w-64 origin-bottom-left
-               bg-primary border border-teal/20 rounded-2xl shadow-xl shadow-b-navy/40
-               p-2 opacity-0 scale-95 translate-y-2 pointer-events-none
-               transition-all duration-200 ease-out h-64 overflow-y-scroll"
-    >
-        <div class="px-3 py-2 text-xs font-medium text-secondary-text uppercase tracking-wide">
-            Tools
+        <div class="chat-rail-profile flex items-center gap-3">
+            <span class="chat-profile-avatar" aria-hidden="true">H</span>
+            <span class="nav-text text-hidden">Hamza</span>
         </div>
-                
-                <button type="button" id="uploadDocButton"
-                class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left
-                       text-body-text hover:bg-teal/10 transition-colors duration-150">
-            <span class="w-8 h-8 flex items-center justify-center rounded-lg bg-mint/10 text-mint shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
-                </svg>
-            </span>
-            <span class="flex flex-col">
-                <span class="text-sm font-medium">Upload document</span>
-                <span class="text-xs text-secondary-text">Let Paidagogos study a file with you</span>
-            </span>
-        </button>
+    </aside>
 
+    <div id="sidebarOverlay" class="chat-rail-overlay" aria-hidden="true"></div>
 
-    </div>
-</div>
+    <main class="chat-workspace">
+        <header class="chat-topbar flex items-center justify-between gap-3">
+            <div class="chat-topbar-title flex min-w-0 flex-col">
+                <strong>Paidagogos</strong>
+                <span>Study assistant</span>
+            </div>
+            <button type="button" id="newChatButton" class="chat-new-button">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                <span>New chat</span>
+            </button>
+        </header>
 
-<input type="file" id="documentUploadInput" class="hidden" accept=".pdf,.docx,.txt" />
+        <div id="chatArea" class="chat-scroll">
+            <div class="chat-thread">
+                <div id="greeting" class="chat-welcome">
+                    <div class="chat-welcome-mark relative flex items-center justify-center" aria-hidden="true">
+                        <div class="chat-welcome-logo">
+                            <img src="../Assets/logo.svg" alt="" width="52" height="52">
+                        </div>
+                    </div>
+                    <h1>Good to see you, <span>Hamza.</span></h1>
+                    <p>What are we studying today?</p>
+                </div>
+                <div id="chatMessages" class="chat-messages" role="log" aria-label="Conversation" hidden></div>
+            </div>
+        </div>
 
-                            <input 
-                                id="searchBox"
-                                type="text" 
-                                placeholder="Ask your study assistant anything..." 
-                                class="flex-1 bg-transparent text-body-text placeholder-secondary-text 
-                                       focus:outline-none text-sm md:text-base"
-                            />
+        <div class="chat-composer-dock">
+            <form id="searchForm" class="chat-composer">
+                <div id="attachedDocumentChip" class="chat-attachment" hidden>
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M14 3H6v18h12V7l-4-4Zm0 0v5h4M9 12h6m-6 4h6"/>
+                    </svg>
+                    <span id="attachedDocumentLabel" aria-live="polite"></span>
+                    <button type="button" id="removeDocumentButton" aria-label="Remove attached document">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                </div>
 
-                            <button type="submit" 
-                                    class="bg-mint text-b-navy rounded-full p-2 shrink-0 
-                                           hover:bg-teal hover:text-body-text 
-                                           transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" 
-                                     viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M3.4 20.6l17.45-8.4a1 1 0 000-1.8L3.4 1.9a1 1 0 00-1.4 1.15L4.5 12 2 19.45a1 1 0 001.4 1.15z"/>
-                                </svg>
+                <label for="searchBox" class="chat-visually-hidden">Message Paidagogos</label>
+                <textarea id="searchBox" class="chat-input" rows="1" placeholder="Ask a study question…" aria-describedby="composerHint"></textarea>
+
+                <div class="chat-composer-actions flex items-center justify-between gap-2">
+                    <div class="chat-tools relative">
+                        <button type="button" id="toolsButton" class="chat-tool-button" aria-expanded="false" aria-controls="toolsMenu">
+                            <svg id="toolsButtonIcon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                            <span>Attach</span>
+                        </button>
+                        <div id="toolsMenu" class="chat-tools-menu" inert>
+                            <button type="button" id="uploadDocButton">
+                                <span class="chat-upload-icon">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M5 16v4h14v-4"/></svg>
+                                </span>
+                                <span class="chat-upload-label">
+                                    <strong>Upload document</strong>
+                                    <span>PDF, DOCX, or TXT</span>
+                                </span>
                             </button>
-                        </form>
-                        <p class="text-center text-xs text-secondary-text mt-2">
-                            Paidagogos can make mistakes. Double-check important answers.
-                        </p>
+                        </div>
+                        <input type="file" id="documentUploadInput" accept=".pdf,.docx,.txt" hidden>
+                    </div>
+                    <div class="chat-send-actions flex items-center gap-3">
+                        <span id="composerHint" class="chat-composer-hint">Shift + Enter for a new line</span>
+                        <button type="submit" class="chat-send-button" id="sendMessageButton" aria-label="Send message" disabled>
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+                        </button>
                     </div>
                 </div>
-            </section>
-        </main>
+            </form>
+            <p class="chat-composer-note">Paidagogos can make mistakes. Double-check important answers.</p>
+        </div>
+    </main>
 
-        <footer></footer>
-        
-        <script type="module" src="../Js/Components/Chat_Page/toolMenu.js"></script>
-        <script type="module" src="../Js/Components/Chat_Page/search.js" ></script>
-        <script type="module" src="../Js/Components/Chat_Page/navbar.js"></script>
-    </body>
+    <script type="module" src="../Js/Components/Chat_Page/toolMenu.js"></script>
+    <script type="module" src="../Js/Components/Chat_Page/search.js"></script>
+</body>
 </html>

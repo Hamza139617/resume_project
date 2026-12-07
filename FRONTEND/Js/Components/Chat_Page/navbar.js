@@ -1,127 +1,96 @@
 import { createConversation, fetchConversations, fetchConversationMessages } from "../../Api/conversations.js";
 import { conversationSelection, currentConversationId, setCurrentConversation } from "../../State/currentConversation.js";
 import { clearCurrentDocument } from "../../State/currentDocument.js";
+import { showChatMessages } from "./messageView.js";
 
-
-const logoBtn = document.getElementById('logo-btn')
-const sidebar = document.getElementById('sidebar')
-
-const sidebarOverlay = document.getElementById('sidebarOverlay')
-
-logoBtn.addEventListener('click', () => {
-    sidebar.classList.toggle('is-open');
-    sidebarOverlay.classList.toggle('is-open');
-
-    sidebar.querySelectorAll('.nav-text').forEach((sideText) => {
-        sideText.classList.toggle('text-hidden');
-    });
-});
-
-
-sidebarOverlay.addEventListener('click', () => {
-    sidebar.classList.remove('is-open');
-    sidebarOverlay.classList.remove('is-open');
-    sidebar.querySelectorAll('.nav-text').forEach((sideText) => {
-        sideText.classList.add('text-hidden');
-    });
-});
-
-export async function clearChatWindow() {
-
-    const chatBox = document.getElementById("chatArea");
-
-    const chat_list = chatBox.querySelectorAll("div");
-
-    chat_list.forEach(div => {
-        div.remove();
-    })
-
-}
-
-
+const logoButton = document.getElementById("logo-btn");
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+const conversationList = document.getElementById("previous_chat");
 const newChatButton = document.getElementById("newChatButton");
 
-if(newChatButton) {
-newChatButton.addEventListener('click', () => {
+function setSidebarOpen(open) {
+    sidebar.classList.toggle("is-open", open);
+    sidebarOverlay.classList.toggle("is-open", open);
+    logoButton.setAttribute("aria-expanded", String(open));
+    if (conversationList) conversationList.inert = !open;
+    sidebar.querySelectorAll(".nav-text").forEach((label) => {
+        label.classList.toggle("text-hidden", !open);
+    });
+}
+
+logoButton.addEventListener("click", () => {
+    setSidebarOpen(!sidebar.classList.contains("is-open"));
+});
+
+sidebarOverlay.addEventListener("click", () => setSidebarOpen(false));
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && sidebar.classList.contains("is-open")) {
+        setSidebarOpen(false);
+        logoButton.focus();
+    }
+});
+
+export function clearChatWindow() {
+    showChatMessages([]);
+}
+
+function updateCurrentConversation() {
+    conversationList?.querySelectorAll("button[data-conversation-id]").forEach((button) => {
+        button.setAttribute("aria-current", String(button.dataset.conversationId === currentConversationId));
+    });
+}
+
+newChatButton?.addEventListener("click", () => {
     setCurrentConversation(null);
     clearCurrentDocument();
     clearChatWindow();
+    updateCurrentConversation();
+    setSidebarOpen(false);
+    document.getElementById("searchBox").focus();
 });
-
-}
 
 export async function startNewChat() {
     const conversation = await createConversation();
     setCurrentConversation(conversation.id);
     clearCurrentDocument();
-    clearChatWindow();       
+    clearChatWindow();
     await refreshSidebar();
 }
-
-
-function createHumanMessage(text)  {
-    const div = document.createElement("div");
-    div.className = "chat_message block w-fit text-center bg-primary border border-teal/20 rounded-2xl px-4 py-3 text-body-text ml-auto my-4";
-    div.textContent = text;
-    return div;
-}
-
-function createAiMessage(text) {
-    const div = document.createElement("div");
-    div.className = "chat_message block max-w-2xl text-left bg-primary border border-teal/20 rounded-2xl px-4 py-3 text-body-text text-sm md:text-base leading-relaxed mr-auto my-4";
-    div.textContent = text;
-    return div;
-}
-
-function renderMessages(messages) {
-    const chatBox = document.getElementById("chatArea");
-    clearChatWindow();
-
-    messages.forEach(message => {
-        const bubble = message.role === "human"
-        ? createHumanMessage(message.content)
-        : createAiMessage(message.content);
-        chatBox.appendChild(bubble);
-    });
-    chatBox.scrollTop = chatBox.scrollHeight;
-}
-
 
 export async function openConversation(id) {
     if (currentConversationId !== id) clearCurrentDocument();
     setCurrentConversation(id);
+    updateCurrentConversation();
     const selection = conversationSelection;
     const messages = await fetchConversationMessages(id);
-    if (selection === conversationSelection) renderMessages(messages);
+    if (selection === conversationSelection) showChatMessages(messages);
 }
 
+export function renderSidebarList(conversations) {
+    if (!conversationList) return;
 
-export async function renderSidebarList(conversations) {
-    const conversation_list = document.getElementById("previous_chat");
-    conversation_list.innerHTML = "";
-
-    conversations.forEach(conversation => {
-        const item = document.createElement("div");
-        item.className = "flex items-center gap-3 px-3 py-2 rounded-lg text-secondary-text hover:bg-teal/10 hover:text-body-text text-sm transition-colors cursor-pointer my-1";
-
-        const label = document.createElement("div");
-        label.className = "nav-text text-hidden font-medium truncate";
-        label.textContent = conversation.title;
-
-        item.appendChild(label);
-        item.addEventListener("click", () => openConversation(conversation.id));
-        conversation_list.appendChild(item);
-    });
+    const items = document.createDocumentFragment();
+    for (const conversation of conversations) {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.textContent = conversation.title;
+        item.title = conversation.title;
+        item.dataset.conversationId = conversation.id;
+        item.addEventListener("click", () => {
+            setSidebarOpen(false);
+            logoButton.focus();
+            openConversation(conversation.id).catch((error) => {
+                console.error("Could not open conversation:", error);
+            });
+        });
+        items.append(item);
+    }
+    conversationList.replaceChildren(items);
+    updateCurrentConversation();
 }
-
-
 
 export async function refreshSidebar() {
-    const conversations = await fetchConversations();
-    renderSidebarList(conversations);
+    renderSidebarList(await fetchConversations());
 }
-
-
-
-
-
