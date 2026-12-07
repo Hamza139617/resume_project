@@ -1,8 +1,8 @@
 import { sendChatMessage } from "../../Api/message.js";
 import { createConversation } from "../../Api/conversations.js";
-import { currentConversationId, setCurrentConversation } from "../../State/currentConversation.js";
+import { conversationSelection, currentConversationId, setCurrentConversation } from "../../State/currentConversation.js";
 import { refreshSidebar } from "./navbar.js";
-import { currentDocumentId } from "../../State/currentDocument.js";
+import { currentDocument } from "../../State/currentDocument.js";
 
 async function initChatPage() {
     await refreshSidebar();
@@ -34,14 +34,17 @@ function makeTitleFromMessage(text) {
 const input = document.getElementById("searchBox");
 const form = document.getElementById("searchForm");
 const chatBox = document.getElementById("chatArea");
+let isSending = false;
 
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const searchText = input.value;
+    const searchText = input.value.trim();
+    if (!searchText || isSending || (currentDocument && !currentDocument.id)) return;
+    const documentId = currentDocument?.id ?? null;
+    let selection = conversationSelection;
+    isSending = true;
     input.value = "";
-
-    if (searchText === "") return;
 
     const greeting = chatBox.querySelector("#greeting");
     if (greeting != null) {
@@ -65,13 +68,16 @@ form.addEventListener("submit", async function(event) {
 
         if (!conversationId) {
             const conversation = await createConversation(makeTitleFromMessage(searchText));
+            if (selection !== conversationSelection) return;
             conversationId = conversation.id;
             setCurrentConversation(conversationId);
+            selection = conversationSelection;
             await refreshSidebar();
         }
 
-        const data = await sendChatMessage(searchText, conversationId, currentDocumentId);
-        typingIndicator.remove();
+        if (selection !== conversationSelection) return;
+        const data = await sendChatMessage(searchText, conversationId, documentId);
+        if (selection !== conversationSelection) return;
 
         let aiMessage = document.createElement("div");
         let aiAttribute = document.createAttribute("class");
@@ -82,7 +88,17 @@ form.addEventListener("submit", async function(event) {
         chatBox.scrollTop = chatBox.scrollHeight;
 
     } catch (error) {
-        typingIndicator.remove();
         console.error("Failed to get response: ", error);
+        if (selection === conversationSelection) {
+            const status = document.createElement("div");
+            status.className = "chat_message text-body-text";
+            status.setAttribute("role", "alert");
+            status.textContent = "Paidagogos couldn’t answer right now. Please try again.";
+            chatBox.appendChild(status);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    } finally {
+        typingIndicator.remove();
+        isSending = false;
     }
 });

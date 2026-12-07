@@ -1,5 +1,10 @@
-import { uploadDocument } from "../../Api/documents.js";
-import { setCurrentDocument, clearCurrentDocument } from "../../State/currentDocument.js";
+import { uploadDocument } from "../../Api/document.js";
+import {
+    currentDocument,
+    documentAttachmentEvents,
+    setCurrentDocument,
+    clearCurrentDocument,
+} from "../../State/currentDocument.js";
 
 const toolsButton = document.getElementById("toolsButton");
 const toolsButtonIcon = document.getElementById("toolsButtonIcon");
@@ -49,9 +54,11 @@ documentChip.id = "attachedDocumentChip";
 documentChip.className = "hidden items-center gap-2 mb-2 px-3 py-1.5 bg-teal/10 border border-teal/20 rounded-full text-xs text-body-text w-fit";
 
 const chipLabel = document.createElement("span");
+chipLabel.setAttribute("aria-live", "polite");
 const chipRemoveBtn = document.createElement("button");
 chipRemoveBtn.type = "button";
 chipRemoveBtn.textContent = "×";
+chipRemoveBtn.setAttribute("aria-label", "Remove attached document");
 chipRemoveBtn.className = "text-secondary-text hover:text-mint ml-1 font-semibold";
 
 documentChip.appendChild(chipLabel);
@@ -69,25 +76,33 @@ function hideChip() {
     documentChip.classList.remove("flex");
 }
 
-chipRemoveBtn.addEventListener("click", () => {
-    clearCurrentDocument();
-    hideChip();
-    documentUploadInput.value = ""; // lets the user re-pick the same file later
+chipRemoveBtn.addEventListener("click", clearCurrentDocument);
+
+documentAttachmentEvents.addEventListener("change", () => {
+    if (!currentDocument) {
+        hideChip();
+        return;
+    }
+    const { id, name, error } = currentDocument;
+    showChip(error || (id ? name : `Uploading ${name}…`));
 });
 
 documentUploadInput.addEventListener("change", async () => {
     const file = documentUploadInput.files[0];
     if (!file) return;
+    documentUploadInput.value = "";
 
-    showChip(`Uploading ${file.name}...`);
+    const pending = { name: file.name };
+    setCurrentDocument(pending);
 
     try {
         const { document_id } = await uploadDocument(file);
-        setCurrentDocument(document_id, file.name);
-        showChip(file.name);
+        if (currentDocument === pending) {
+            setCurrentDocument({ name: file.name, id: document_id });
+        }
     } catch (error) {
-        console.error("Failed to upload document:", error);
-        hideChip();
-        alert("That document couldn't be uploaded. Please try again.");
+        if (currentDocument === pending) {
+            setCurrentDocument({ name: file.name, error: error.message });
+        }
     }
 });

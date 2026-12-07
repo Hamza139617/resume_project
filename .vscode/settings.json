@@ -1,0 +1,15 @@
+{
+    "sqltools.connections": [
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "name": "Paidagogas",
+            "database": "paidagogos_db",
+            "username": "postgres"
+        }
+    ],
+    "python.terminal.useEnvFile": true
+}

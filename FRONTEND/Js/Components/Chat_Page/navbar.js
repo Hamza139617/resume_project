@@ -1,5 +1,6 @@
 import { createConversation, fetchConversations, fetchConversationMessages } from "../../Api/conversations.js";
-import { setCurrentConversation } from "../../State/currentConversation.js";
+import { conversationSelection, currentConversationId, setCurrentConversation } from "../../State/currentConversation.js";
+import { clearCurrentDocument } from "../../State/currentDocument.js";
 
 
 const logoBtn = document.getElementById('logo-btn')
@@ -43,6 +44,7 @@ const newChatButton = document.getElementById("newChatButton");
 if(newChatButton) {
 newChatButton.addEventListener('click', () => {
     setCurrentConversation(null);
+    clearCurrentDocument();
     clearChatWindow();
 });
 
@@ -51,6 +53,7 @@ newChatButton.addEventListener('click', () => {
 export async function startNewChat() {
     const conversation = await createConversation();
     setCurrentConversation(conversation.id);
+    clearCurrentDocument();
     clearChatWindow();       
     await refreshSidebar();
 }
@@ -85,9 +88,11 @@ function renderMessages(messages) {
 
 
 export async function openConversation(id) {
+    if (currentConversationId !== id) clearCurrentDocument();
     setCurrentConversation(id);
+    const selection = conversationSelection;
     const messages = await fetchConversationMessages(id);
-    renderMessages(messages);  
+    if (selection === conversationSelection) renderMessages(messages);
 }
 
 

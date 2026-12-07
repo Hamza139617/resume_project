@@ -1,12 +1,11 @@
-export let currentDocumentId = null;
-export let currentDocumentName = null;
+export const documentAttachmentEvents = new EventTarget();
+export let currentDocument = null;
 
-export function setCurrentDocument(id, name) {
-    currentDocumentId = id;
-    currentDocumentName = name;
+export function setCurrentDocument(attachment) {
+    currentDocument = attachment;
+    documentAttachmentEvents.dispatchEvent(new Event("change"));
 }
 
 export function clearCurrentDocument() {
-    currentDocumentId = null;
-    currentDocumentName = null;
+    setCurrentDocument(null);
 }
