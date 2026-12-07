@@ -1,7 +1,7 @@
 import { createConversation, fetchConversations, fetchConversationMessages } from "../../Api/conversations.js";
-import { conversationSelection, currentConversationId, setCurrentConversation } from "../../State/currentConversation.js";
-import { clearCurrentDocument } from "../../State/currentDocument.js";
-import { showChatMessages } from "./messageView.js";
+import { conversationSelection, currentConversationId, setCurrentConversation } from "../../State/currentConversation.js?v=2";
+import { clearCurrentDocument } from "../../State/currentDocument.js?v=2";
+import { showChatMessages } from "./messageView.js?v=2";
 
 const logoButton = document.getElementById("logo-btn");
 const sidebar = document.getElementById("sidebar");

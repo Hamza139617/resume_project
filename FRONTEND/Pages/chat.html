@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#030b1a">
     <link rel="icon" type="image/png" href="../Assets/favicon_3.png">
     <link rel="stylesheet" href="../Css/output.css">
-    <link rel="stylesheet" href="../Css/Pages_Css/chat.css">
+    <link rel="stylesheet" href="../Css/Pages_Css/chat.css?v=2">
 </head>
 <body class="chat-page">
     <aside id="sidebar" class="chat-rail" aria-label="Workspace">
@@ -79,7 +79,7 @@
         </div>
 
         <div class="chat-composer-dock">
-            <form id="searchForm" class="chat-composer">
+            <div class="chat-composer" role="group" aria-label="Message composer">
                 <div id="attachedDocumentChip" class="chat-attachment" hidden>
                     <svg aria-hidden="true" viewBox="0 0 24 24">
                         <path d="M14 3H6v18h12V7l-4-4Zm0 0v5h4M9 12h6m-6 4h6"/>
@@ -114,17 +114,17 @@
                     </div>
                     <div class="chat-send-actions flex items-center gap-3">
                         <span id="composerHint" class="chat-composer-hint">Shift + Enter for a new line</span>
-                        <button type="submit" class="chat-send-button" id="sendMessageButton" aria-label="Send message" disabled>
+                        <button type="button" class="chat-send-button" id="sendMessageButton" aria-label="Send message" disabled>
                             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
                         </button>
                     </div>
                 </div>
-            </form>
+            </div>
             <p class="chat-composer-note">Paidagogos can make mistakes. Double-check important answers.</p>
         </div>
     </main>
 
-    <script type="module" src="../Js/Components/Chat_Page/toolMenu.js"></script>
-    <script type="module" src="../Js/Components/Chat_Page/search.js"></script>
+    <script type="module" src="../Js/Components/Chat_Page/toolMenu.js?v=2"></script>
+    <script type="module" src="../Js/Components/Chat_Page/search.js?v=2"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ import {
     documentAttachmentEvents,
     setCurrentDocument,
     clearCurrentDocument,
-} from "../../State/currentDocument.js";
+} from "../../State/currentDocument.js?v=2";
 
 const toolsButton = document.getElementById("toolsButton");
 const toolsMenu = document.getElementById("toolsMenu");

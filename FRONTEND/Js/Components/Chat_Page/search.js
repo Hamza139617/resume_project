@@ -1,12 +1,11 @@
 import { sendChatMessage } from "../../Api/message.js";
 import { createConversation } from "../../Api/conversations.js";
-import { conversationSelection, currentConversationId, setCurrentConversation } from "../../State/currentConversation.js";
-import { currentDocument, documentAttachmentEvents } from "../../State/currentDocument.js";
-import { appendChatMessages, createChatMessage, createTypingIndicator } from "./messageView.js";
-import { refreshSidebar } from "./navbar.js";
+import { conversationSelection, currentConversationId, setCurrentConversation } from "../../State/currentConversation.js?v=2";
+import { currentDocument, documentAttachmentEvents } from "../../State/currentDocument.js?v=2";
+import { appendChatMessages, createChatMessage, createTypingIndicator } from "./messageView.js?v=2";
+import { refreshSidebar } from "./navbar.js?v=2";
 
 const input = document.getElementById("searchBox");
-const form = document.getElementById("searchForm");
 const sendButton = document.getElementById("sendMessageButton");
 let isSending = false;
 
@@ -31,12 +30,13 @@ documentAttachmentEvents.addEventListener("change", updateSendButton);
 input.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
         event.preventDefault();
-        if (!sendButton.disabled) form.requestSubmit();
+        sendQuestion();
     }
 });
 
-form.addEventListener("submit", async (event) => {
-    event.preventDefault();
+sendButton.addEventListener("click", sendQuestion);
+
+async function sendQuestion() {
     if (sendButton.disabled) return;
 
     const question = input.value.trim();
@@ -79,7 +79,7 @@ form.addEventListener("submit", async (event) => {
         isSending = false;
         updateSendButton();
     }
-});
+}
 
 updateComposer();
 refreshSidebar().catch((error) => console.error("Could not load conversations:", error));
