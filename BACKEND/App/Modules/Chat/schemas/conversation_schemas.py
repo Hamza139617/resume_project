@@ -16,10 +16,17 @@ class ChatRequest(BaseModel):
     message: str
     conversation_id: str
     document_id: str | None = None
+    web_search: bool = False
+
+
+class SearchSource(BaseModel):
+    title: str
+    url: str
 
 class MessageOut(BaseModel):
     role: str
     content: str
+    sources: list[SearchSource] | None = None
 
 
 class ConversationCreate(BaseModel):

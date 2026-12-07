@@ -4,7 +4,7 @@ import {
     documentAttachmentEvents,
     setCurrentDocument,
     clearCurrentDocument,
-} from "../../State/currentDocument.js?v=2";
+} from "../../State/currentDocument.js?v=3";
 
 const toolsButton = document.getElementById("toolsButton");
 const toolsMenu = document.getElementById("toolsMenu");
@@ -13,6 +13,7 @@ const documentUploadInput = document.getElementById("documentUploadInput");
 const documentChip = document.getElementById("attachedDocumentChip");
 const chipLabel = document.getElementById("attachedDocumentLabel");
 const removeButton = document.getElementById("removeDocumentButton");
+const quickSearchButton = document.getElementById("quickSearchButton");
 
 function setToolsOpen(open) {
     toolsButton.setAttribute("aria-expanded", String(open));
@@ -41,6 +42,8 @@ uploadDocButton.addEventListener("click", () => {
     toolsButton.focus();
     documentUploadInput.click();
 });
+
+quickSearchButton.addEventListener("click", () => setToolsOpen(false));
 
 removeButton.addEventListener("click", () => {
     clearCurrentDocument();

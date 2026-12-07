@@ -1,228 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>Paidagogos</title>
-        <meta name="description" content="one of the best websites for increasing your knowledge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link href="../Css/output.css" rel="stylesheet">
-        <link rel="icon" type="image/svg+xml" href="../Assets/favicon_3.png">
-        <link rel="stylesheet" href="../Css/Pages_Css/history.css">
-        <link rel="stylesheet" href="../Css/Pages_Css/chat.css?v=2">
+<head>
+    <meta charset="UTF-8">
+    <title>Paidagogos · History</title>
+    <meta name="description" content="Open your saved Paidagogos conversations.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#030b1a">
+    <link rel="icon" type="image/png" href="../Assets/favicon_3.png">
+    <link rel="stylesheet" href="../Css/output.css">
+    <link rel="stylesheet" href="../Css/Pages_Css/chat.css?v=3">
+    <link rel="stylesheet" href="../Css/Pages_Css/history.css?v=3">
+</head>
+<body class="chat-page">
+    <aside id="sidebar" class="chat-rail" aria-label="Workspace">
+        <div class="chat-rail-top">
+            <div class="chat-rail-brand flex items-center gap-3">
+                <button type="button" id="logo-btn" aria-label="Toggle workspace navigation" aria-controls="sidebar" aria-expanded="false">
+                    <img src="../Assets/logo.svg" alt="" width="32" height="32">
+                </button>
+                <span class="nav-text text-hidden">Paidagogos</span>
+            </div>
 
-        <style>
-
- 
-            #sidebar{
-                transition: width 0.3s ease, transform 0.3s ease;
-                transform-origin: left center;
-            }
-
-            #sidebar.is-open{
-                animation: pop 0.35s ease;
-                width: 14rem;
-            }
-
-            @keyframes pop {
-                0% { transform: scale(1);}
-                50% {transform: scale(1);}
-                100% {transform: scale(1);}
-            }
-
-        </style>
-
-    </head>
-    <body class="bg-b-navy">
-        <header>
-
-        </header>
-        <main class="min-h-screen flex flex-row bg-b-navy">
-            <section id="sidebar" class="w-14 z-20 h-screen fixed top-0 left-0 flex flex-col justify-between 
-                     bg-primary border-r border-teal/10 py-6">
-                
-                
-                <div>
-                    <div class="flex items-center gap-2 px-1 mb-8">
-                        <div id="logo-btn" class="w-12 h-12 rounded-lg  flex items-center justify-center navbar-animation ">
-                            <img src="../Assets/logo.svg" alt="logo" class=" w-full h-full">
-                        </div>
-                        <span class="text-body-text font-semibold text-lg nav-text text-hidden ">Paidagogos</span>
-                    </div>
-
-                    <nav class="flex flex-col gap-1">
-                        <a href="chat.html?v=2" class="flex items-center gap-3 px-3 py-2 rounded-lg
-                                           text-secondary-text hover:bg-teal/10 hover:text-body-text 
-                                           text-sm font-medium transition-colors">
-                            <svg class="w-4 h-4 " fill="none" viewBox="0 0 24 24" 
-                                 stroke="currentColor" stroke-width="1.8">
-                                <path stroke-linecap="round" stroke-linejoin="round" 
-                                      d="M8 10h8M8 14h5M21 12c0 4.97-4.03 9-9 9-1.5 0-2.9-.37-4.15-1.02L3 21l1.05-3.68A8.96 8.96 0 013 12c0-4.97 4.03-9 9-9s9 4.03 9 9z" />
-                            </svg>
-                            <div class=" nav-text text-hidden ">Chat</div>
-                        </a>
-                        <a href="history.html" class="flex items-center gap-3 px-3 py-2 bg-teal/10 rounded-lg 
-                                           text-secondary-text hover:bg-teal/10 hover:text-body-text 
-                                           text-sm font-medium transition-colors">
-                            <svg class="w-4 h-4 text-mint" fill="none" viewBox="0 0 24 24" 
-                                 stroke="currentColor" stroke-width="1.8">
-                                <path stroke-linecap="round" stroke-linejoin="round" 
-                                      d="M12 6v6l4 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            <div class=" nav-text text-hidden ">History</div>
-                        </a>
-                                    <a href="../index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg 
-                                           text-secondary-text hover:bg-teal/10 hover:text-body-text 
-                                           text-sm font-medium transition-colors">
-
-                <svg class="w-4 h-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="1.8">
-
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M3 10.5L12 3l9 7.5M5.5 9v10.5h13V9M9.5 19.5v-6h5v6"
-                    />
-
-                </svg>
-
-                <div class="nav-text text-hidden">
-                    Home
-                </div>
-
-            </a>
-                        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg 
-                                           text-secondary-text hover:bg-teal/10 hover:text-body-text 
-                                           text-sm font-medium transition-colors">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" 
-                                 stroke="currentColor" stroke-width="1.8">
-                                <path stroke-linecap="round" stroke-linejoin="round" 
-                                      d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                            <div class=" nav-text text-hidden">Settings</div>
-                        </a>
-                    </nav>
-                </div>
-
-                <!--showing user his id and all that-->
-                <div class="flex items-center gap-3 px-1 py-2 rounded-lg hover:bg-teal/10 transition-colors">
-                    <div class="w-8 h-8 rounded-full bg-teal flex items-center justify-center 
-                                text-body-text text-sm font-semibold">
-                        H
-                    </div>
-                    <span class="text-body-text text-sm font-medium nav-text text-hidden ">Hamza</span>
+            <nav class="chat-rail-nav flex flex-col" aria-label="Main navigation">
+                <a href="chat.html?v=3" class="chat-rail-link" aria-label="Chat" title="Chat">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M8 10h8m-8 4h5m8-2a9 9 0 0 1-9 9 9 9 0 0 1-4.1-1L3 21l1.1-4.7A9 9 0 1 1 21 12Z"/>
+                    </svg>
+                    <span class="nav-text text-hidden">Chat</span>
+                </a>
+                <a href="history.html?v=3" class="chat-rail-link" aria-current="page" aria-label="History" title="History">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                    </svg>
+                    <span class="nav-text text-hidden">History</span>
+                </a>
+                <a href="../index.html" class="chat-rail-link" aria-label="Home" title="Home">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="m3 10.5 9-7.5 9 7.5M5 9v11h5v-6h4v6h5V9"/>
+                    </svg>
+                    <span class="nav-text text-hidden">Home</span>
+                </a>
+            </nav>
+            <section class="chat-rail-recents" aria-label="Recent chats">
+                <h2>Recent chats</h2>
+                <div id="previous_chat" class="chat-rail-history" inert>
+                    <p>Loading conversations…</p>
                 </div>
             </section>
-
-            <div id="sidebarOverlay" class="fixed inset-0 bg-b-navy/70 z-10"></div>
-
-            <!--chat history section-->
-<section class="w-full text-body-text">
-    <div class="w-full max-w-4xl mx-auto px-5 sm:px-8 py-12">
-
-        <!-- Heading -->
-        <h1
-            class="text-center text-4xl sm:text-5xl md:text-6xl
-                   font-semibold tracking-tight leading-[1.05]
-                   text-mint"
-        >
-            Chat History
-        </h1>
-
-   
-        <div class="w-[80%] max-w-2xl ml-16 mx-auto mt-8">
-            <form
-                class="group flex items-center gap-2
-                       bg-primary/80 backdrop-blur-xl
-                       border border-teal/20
-                       rounded-2xl p-1
-                       transition-all duration-300
-                       hover:border-teal/35
-                       focus-within:border-mint/50
-                       focus-within:shadow-[0_0_0_4px_rgba(33,230,193,0.08)]"
-            >
-
-                <!-- Search icon -->
-                <div class="pl-3 text-secondary-text shrink-0">
-                    <svg
-                        class="w-5 h-5  transition-colors group-focus-within:text-mint"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="1.7"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="m21 21-4.35-4.35m1.35-5.65a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"
-                        />
-                    </svg>
-                </div>
-
-             
-                <input
-                    type="text"
-                    placeholder="Search your conversations..."
-                    class="flex-1 min-w-0 bg-transparent px-2 py-3
-                           text-sm sm:text-base
-                           text-body-text
-                           placeholder:text-secondary-text
-                           outline-none"
-                />
-
-               
-                <button
-                    type="submit"
-                    aria-label="Search chat history"
-                    class="w-10 h-10 sm:w-11 sm:h-11
-                           shrink-0 rounded-xl
-                           bg-mint text-b-navy
-                           flex items-center justify-center
-                           transition-all duration-200
-                           hover:bg-teal hover:text-body-text
-                           active:scale-95"
-                >
-                    <svg
-                        class="w-4 h-4 sm:w-5 sm:h-5"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="m21 21-4.35-4.35m1.35-5.65a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"
-                        />
-                    </svg>
-                </button>
-
-            </form>
         </div>
 
-    </div>
+        <div class="chat-rail-profile flex items-center gap-3">
+            <span class="chat-profile-avatar" aria-hidden="true">H</span>
+            <span class="nav-text text-hidden">Hamza</span>
+        </div>
+    </aside>
 
-                <div id="historybar" class="w-[50%] sm:w-[55%] md:w-[60%] lg:w-[60%]  h-[75%] mb-28  mx-auto  flex flex-col justify-between rounded-2xl
-                     bg-primary border-r border-teal/10 py-6 overflow-y-auto">
-                     <div class="history-item text-center">How are you   </div>
+    <div id="sidebarOverlay" class="chat-rail-overlay" aria-hidden="true"></div>
 
-</div>
+    <main class="chat-workspace">
+        <header class="chat-topbar flex items-center justify-between gap-3">
+            <div class="chat-topbar-title flex min-w-0 flex-col">
+                <strong>Paidagogos</strong>
+                <span>Study assistant</span>
+            </div>
+            <a href="chat.html?v=3" class="chat-new-button">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                <span>New chat</span>
+            </a>
+        </header>
 
+        <div class="chat-scroll">
+            <section class="history-content" aria-labelledby="historyTitle">
+                <header class="history-heading">
+                    <div class="history-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </div>
+                    <h1 id="historyTitle">Chat history</h1>
+                    <p>Pick up a conversation where you left off.</p>
+                </header>
+                <div class="history-toolbar flex items-center justify-between gap-3">
+                    <label class="history-filter flex items-center gap-2">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+                        <input id="historyFilter" type="search" placeholder="Search conversations" aria-label="Search conversations" autocomplete="off" spellcheck="false">
+                    </label>
+                    <span id="historyCount" class="history-count"></span>
+                </div>
+                <div id="historybar" class="history-list"></div>
+                <p id="historyStatus" class="history-status" role="status">Loading your conversations…</p>
+                <button id="historyRetry" class="chat-new-button history-retry" type="button" hidden>Try again</button>
+            </section>
+        </div>
+    </main>
 
-</section>
-
-
-
-            <article></article>
-            <aside></aside>
-        </main>
-
-        
-
-        <script type="module" src="../Js/Components/Chat_Page/navbar.js?v=2"></script>
-        <script type="module" src="../Js/Components/History_Page/conversation_history.js"></script>
-    </body>
+    <script type="module" src="../Js/Components/History_Page/conversation_history.js?v=3"></script>
+</body>
 </html>

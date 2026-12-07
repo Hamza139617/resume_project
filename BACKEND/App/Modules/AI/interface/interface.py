@@ -18,6 +18,7 @@ from langgraph.graph.message import add_messages
 
 
 from ...Documents.infrastructure.document_store import get_retriever
+from .web_search import quick_search
 
 
 
@@ -104,6 +105,11 @@ class ChatState(TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
     document_id: str | None
     document_excerpts: NotRequired[list[str] | None]
+    web_search: NotRequired[bool]
+
+
+def web_search_node(state: ChatState) -> ChatState:
+    return {"messages": [quick_search(state["messages"][-1].content)]}
 
 
 def chat_node(state: ChatState) -> ChatState:
@@ -153,36 +159,48 @@ graph_builder = StateGraph(ChatState)
 graph_builder.add_node("retrieve_context", retrieve_context_node)
 
 graph_builder.add_node("chat", chat_node)
+graph_builder.add_node("web_search", web_search_node)
 
-def route_after_start(state: ChatState) ->str:
-    return "has_document" if state.get("document_id") is not None else "no_document"
+def route_after_start(state: ChatState) -> str:
+    if state.get("document_id") is not None:
+        return "retrieve_context"
+    return "web_search" if state.get("web_search") else "chat"
 
 
 graph_builder.add_conditional_edges(
     START,
     route_after_start,
-    {"has_document": "retrieve_context", "no_document": "chat"},
+    {"retrieve_context": "retrieve_context", "chat": "chat", "web_search": "web_search"},
 )
 graph_builder.add_edge("retrieve_context", "chat")
 graph_builder.add_edge("chat", END)
+graph_builder.add_edge("web_search", END)
 
 graph = graph_builder.compile(checkpointer=checkpointer)
 
 def run_chat_graph(query: str, thread_id: str = "default-session", document_id: str | None = None):
+    return run_chat_turn(query, thread_id, document_id).content
+
+
+def run_chat_turn(query: str, thread_id: str, document_id: str | None, web_search: bool = False) -> BaseMessage:
     config = {"configurable": {"thread_id": thread_id}}
 
     input_state = {
         "messages": [HumanMessage(content=query)],
         "document_id": document_id,
         "document_excerpts": None,
+        "web_search": web_search,
     }
 
     result = graph.invoke(input_state, config=config)
-    return result["messages"][-1].content
+    return result["messages"][-1]
 
 
 def get_conversation_messages(thread_id: str) -> list[dict]:
 
     state = graph.get_state({"configurable": {"thread_id": thread_id}})
     messages = state.values.get("messages", [])
-    return [{"role": m.type, "content": m.content} for m in messages]
+    return [
+        {"role": message.type, "content": message.content, "sources": message.additional_kwargs.get("web_sources")}
+        for message in messages
+    ]

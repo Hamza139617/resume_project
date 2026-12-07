@@ -1,6 +1,6 @@
 const assistantLogo = new URL("../../../Assets/logo.svg", import.meta.url);
 
-export function createChatMessage(role, content) {
+export function createChatMessage(role, content, sources = []) {
     const human = role === "human";
     const message = document.createElement("article");
     message.className = `chat-message chat-message--${human ? "human" : role}`;
@@ -29,6 +29,24 @@ export function createChatMessage(role, content) {
     bubble.append(content);
 
     body.append(name, bubble);
+    if (sources?.length) {
+        const links = document.createElement("div");
+        links.className = "chat-message-sources";
+        for (const source of sources) {
+            if (!/^https?:\/\//i.test(source.url)) continue;
+            const link = document.createElement("a");
+            link.href = source.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = source.title;
+            links.append(link);
+        }
+        if (links.childElementCount) {
+            links.setAttribute("role", "group");
+            links.setAttribute("aria-label", "Web sources");
+            body.append(links);
+        }
+    }
     message.append(body);
     return message;
 }
@@ -50,7 +68,7 @@ export function showChatMessages(messages) {
     const fragment = document.createDocumentFragment();
     for (const message of messages) {
         const role = message.role === "human" ? "human" : "ai";
-        fragment.append(createChatMessage(role, message.content));
+        fragment.append(createChatMessage(role, message.content, message.sources));
     }
     document.getElementById("chatMessages").replaceChildren(fragment);
     updateChatView();

@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#030b1a">
     <link rel="icon" type="image/png" href="../Assets/favicon_3.png">
     <link rel="stylesheet" href="../Css/output.css">
-    <link rel="stylesheet" href="../Css/Pages_Css/chat.css?v=2">
+    <link rel="stylesheet" href="../Css/Pages_Css/chat.css?v=3">
 </head>
 <body class="chat-page">
     <aside id="sidebar" class="chat-rail" aria-label="Workspace">
@@ -21,13 +21,13 @@
             </div>
 
             <nav class="chat-rail-nav flex flex-col" aria-label="Main navigation">
-                <a href="chat.html?v=2" class="chat-rail-link" aria-current="page" aria-label="Chat" title="Chat">
+                <a href="chat.html?v=3" class="chat-rail-link" aria-current="page" aria-label="Chat" title="Chat">
                     <svg aria-hidden="true" viewBox="0 0 24 24">
                         <path d="M8 10h8m-8 4h5m8-2a9 9 0 0 1-9 9 9 9 0 0 1-4.1-1L3 21l1.1-4.7A9 9 0 1 1 21 12Z"/>
                     </svg>
                     <span class="nav-text text-hidden">Chat</span>
                 </a>
-                <a href="history.html" class="chat-rail-link" aria-label="History" title="History">
+                <a href="history.html?v=3" class="chat-rail-link" aria-label="History" title="History">
                     <svg aria-hidden="true" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
                     </svg>
@@ -40,7 +40,12 @@
                     <span class="nav-text text-hidden">Home</span>
                 </a>
             </nav>
-            <div id="previous_chat" class="chat-rail-history" aria-label="Recent chats" inert></div>
+            <section class="chat-rail-recents" aria-label="Recent chats">
+                <h2>Recent chats</h2>
+                <div id="previous_chat" class="chat-rail-history" inert>
+                    <p>Loading conversations…</p>
+                </div>
+            </section>
         </div>
 
         <div class="chat-rail-profile flex items-center gap-3">
@@ -90,14 +95,21 @@
                     </button>
                 </div>
 
+                <button type="button" id="activeSearchButton" class="chat-attachment chat-search-active" hidden aria-label="Turn off Quick Search">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+                    <span>Quick Search</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                </button>
                 <label for="searchBox" class="chat-visually-hidden">Message Paidagogos</label>
-                <textarea id="searchBox" class="chat-input" rows="1" placeholder="Ask a study question…" aria-describedby="composerHint"></textarea>
+                <textarea id="searchBox" class="chat-input" rows="1" placeholder="Ask a study question…"
+                    aria-describedby="composerHint" autocomplete="off" autocorrect="off"
+                    autocapitalize="off" spellcheck="false" writingsuggestions="false"></textarea>
 
                 <div class="chat-composer-actions flex items-center justify-between gap-2">
                     <div class="chat-tools relative">
                         <button type="button" id="toolsButton" class="chat-tool-button" aria-expanded="false" aria-controls="toolsMenu">
                             <svg id="toolsButtonIcon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                            <span>Attach</span>
+                            <span>Tools</span>
                         </button>
                         <div id="toolsMenu" class="chat-tools-menu" inert>
                             <button type="button" id="uploadDocButton">
@@ -107,6 +119,15 @@
                                 <span class="chat-upload-label">
                                     <strong>Upload document</strong>
                                     <span>PDF, DOCX, or TXT</span>
+                                </span>
+                            </button>
+                            <button type="button" id="quickSearchButton" aria-pressed="false">
+                                <span class="chat-upload-icon">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+                                </span>
+                                <span class="chat-upload-label">
+                                    <strong>Quick Search</strong>
+                                    <span id="quickSearchDescription">Search the web with Tavily</span>
                                 </span>
                             </button>
                         </div>
@@ -124,7 +145,7 @@
         </div>
     </main>
 
-    <script type="module" src="../Js/Components/Chat_Page/toolMenu.js?v=2"></script>
-    <script type="module" src="../Js/Components/Chat_Page/search.js?v=2"></script>
+    <script type="module" src="../Js/Components/Chat_Page/toolMenu.js?v=3"></script>
+    <script type="module" src="../Js/Components/Chat_Page/search.js?v=4"></script>
 </body>
 </html>
