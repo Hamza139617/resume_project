@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="landing-root">
   <head>
     <meta charset="UTF-8" />
 
@@ -11,26 +11,28 @@
     />
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#030b1a" />
 
     <link href="Css/output.css" rel="stylesheet" />
 
-    <link rel="icon" type="image/svg+xml" href="Assets/favicon_3.png" />
-    <link rel="stylesheet" href="Css/Pages_Css/index.css">
+    <link rel="icon" type="image/png" href="Assets/favicon_3.png" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="Css/Pages_Css/index.css?v=2" />
     
 
   </head>
 
-  <body class="bg-b-navy text-body-text antialiased overflow-x-hidden">
+  <body class="landing-page bg-b-navy text-body-text antialiased">
 
 
-    <header class="fixed top-0 left-0 right-0 z-50">
-      <nav class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-5">
+    <header class="fixed top-0 left-0 right-0 z-50" data-site-header>
+      <nav class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-5" aria-label="Main navigation">
         <div
           class="flex items-center justify-between h-16 px-4 sm:px-6 bg-primary/80 backdrop-blur-xl border border-teal/10 rounded-2xl"
         >
           
 
-          <a href="#" class="flex items-center gap-3">
+          <a href="#top" class="flex items-center gap-3">
             <div class="w-9 h-9 sm:w-10 sm:h-10">
               <img
                 src="Assets/logo.svg"
@@ -69,12 +71,12 @@
             >
               About
             </a>
-            <a href="Pages/chat.html?v=3"
+            <a href="Pages/chat.html?v=5"
             class="text-secondary-text hover:text-body-text text-sm transition-colors"
             >
             Chat
             </a>
-            <a href="Pages/history.html"
+            <a href="Pages/history.html?v=5"
             class="text-secondary-text hover:text-body-text text-sm transition-colors"
             >
             History
@@ -107,9 +109,12 @@
           
 
           <button
+            type="button"
             id="mobileMenuButton"
             class="md:hidden p-2 text-secondary-text hover:text-body-text"
-            aria-label="Open menu"
+            aria-label="Toggle navigation"
+            aria-controls="mobileMenu"
+            aria-expanded="false"
           >
             <svg
               class="w-6 h-6"
@@ -156,14 +161,14 @@
             </a>
 
               <a
-              href="Pages/chat.html?v=3"
+              href="Pages/chat.html?v=5"
               class="px-4 py-3 rounded-lg text-secondary-text hover:text-body-text hover:bg-teal/10 transition"
             >
               Chat
             </a>
 
               <a
-              href="Pages/history.html"
+              href="Pages/history.html?v=5"
               class="px-4 py-3 rounded-lg text-secondary-text hover:text-body-text hover:bg-teal/10 transition"
             >
               History
@@ -182,24 +187,28 @@
 
 
 
-    <main>
+    <main id="top">
       <section
         class="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden"
+        data-hero
       >
         <!-- for the background glow effect   -->
 
         <div
           class="absolute top-20 left-1/2 -translate-x-1/2 w-125 h-125 sm:w-175 sm:h-175 rounded-full bg-teal/10 blur-[140px] pointer-events-none"
+          data-parallax="105"
         ></div>
 
         <div
           class="absolute top-[30%] right-50 w-100 h-100 rounded-full bg-mint/5 blur-[120px] pointer-events-none"
+          data-parallax="-60"
         ></div>
 
         <!-- subtle gird part -->
 
         <div
           class="absolute inset-0 opacity-[0.035] pointer-events-none"
+          data-parallax="44"
           style="
             background-image:
               linear-gradient(#278ea5 1px, transparent 1px),
@@ -216,6 +225,7 @@
 
             <div
               class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-teal/20 bg-primary/60 backdrop-blur-sm mb-7"
+              data-hero-intro
             >
               <span
                 class="w-1.5 h-1.5 rounded-full bg-mint shadow-[0_0_10px_rgba(33,230,193,0.8)]"
@@ -231,19 +241,17 @@
             
 
             <h1
-              class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05]"
+              class="landing-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight"
             >
-              Learn with clarity.
-
-              <br />
-
-              <span class="text-mint"> Grow with confidence. </span>
+              <span class="landing-title-mask"><span data-hero-line>Learn with clarity.</span></span>
+              <span class="landing-title-mask text-mint"><span data-hero-line>Grow with confidence.</span></span>
             </h1>
 
             
 
             <p
               class="max-w-2xl mx-auto mt-7 text-base sm:text-lg text-secondary-text leading-relaxed"
+              data-hero-intro
             >
               Paidagogos is your intelligent companion for learning — helping
               you understand difficult concepts, practice what you know, and
@@ -254,9 +262,10 @@
 
             <div
               class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-9"
+              data-hero-intro
             >
               <a
-                href="Pages/chat.html?v=3"
+                href="Pages/chat.html?v=5"
                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-mint text-b-navy font-semibold text-sm hover:bg-teal hover:text-body-text transition-all duration-200 shadow-[0_0_30px_rgba(33,230,193,0.12)]"
               >
                 Start learning
@@ -277,17 +286,17 @@
               </a>
 
               <a
-                href="#features"
+                href="#how-it-works"
                 class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-teal/20 bg-primary/50 text-body-text font-medium text-sm hover:bg-teal/10 hover:border-teal/40 transition-all duration-200"
               >
-                Explore Paidagogos
+                Watch the walkthrough
               </a>
             </div>
           </div>
 
 
 
-          <div class="relative max-w-5xl mx-auto mt-16 sm:mt-20">
+          <div class="relative max-w-5xl mx-auto mt-16 sm:mt-20" data-hero-preview>
             <!-- OUTER GLOW -->
 
             <div
@@ -297,7 +306,7 @@
             <!-- APP WINDOW -->
 
             <div
-              class="relative bg-primary border border-teal/20 rounded-2xl overflow-hidden shadow-2xl"
+              class="landing-preview relative bg-primary border border-teal/20 rounded-2xl overflow-hidden shadow-2xl"
             >
               <!-- WINDOW HEADER -->
 
@@ -365,9 +374,9 @@
                     <div
                       class="flex items-center gap-2 px-3 py-2 text-secondary-text text-xs"
                     >
-                      <span>⚙</span>
+                      <span>⌂</span>
 
-                      Settings
+                      Home
                     </div>
                   </div>
                 </aside>
@@ -383,7 +392,7 @@
                     </h2>
 
                     <p class="text-secondary-text text-xs sm:text-sm mt-2">
-                      Ask anything. Understand everything.
+                      Get an explanation and work through an example.
                     </p>
 
                     <!-- fake chat part -->
@@ -442,7 +451,7 @@
 
 
 
-      <section id="about" class="scroll-reveal py-24 sm:py-32">
+      <section id="about" class="py-24 sm:py-32">
         <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center">
           <p
             class="text-mint text-xs font-semibold tracking-[0.2em] uppercase mb-5"
@@ -452,14 +461,13 @@
 
           <h2
             class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight"
+            data-scroll-reveal
           >
             A companion for the
             <span class="text-mint">way you learn.</span>
           </h2>
 
-          <p
-            class="mt-6 text-secondary-text text-base sm:text-lg leading-relaxed"
-          >
+          <p class="mt-6 text-secondary-text text-base sm:text-lg leading-relaxed" data-scroll-reveal>
             Learning is not just about getting answers. It's about understanding
             why, practicing what you know, and building knowledge that stays
             with you. Paidagogos is designed to be there throughout that
@@ -474,12 +482,12 @@
 
       <section
         id="features"
-        class="scroll-reveal py-24 sm:py-32 border-y border-teal/10 bg-primary/30"
+        class="py-24 sm:py-32 border-y border-teal/10 bg-primary/30"
       >
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <!-- SECTION HEADING -->
 
-          <div class="max-w-2xl mb-14">
+          <div class="max-w-2xl mb-14" data-scroll-reveal>
             <p
               class="text-mint text-xs font-semibold tracking-[0.2em] uppercase mb-4"
             >
@@ -499,7 +507,7 @@
 
           <!-- feature part -->
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" data-feature-grid>
             
 
             <article
@@ -637,81 +645,86 @@
       <!-- how it works section  -->
 
 
-      <section id="how-it-works" class="scroll-reveal py-24 sm:py-32">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <div class="text-center max-w-2xl mx-auto mb-16">
-            <p
-              class="text-mint text-xs font-semibold tracking-[0.2em] uppercase mb-4"
-            >
-              Your learning flow
-            </p>
+      <section id="how-it-works" class="landing-demo" aria-labelledby="walkthrough-title">
+        <div class="landing-demo-stage" data-tour-stage>
+          <div class="landing-demo-layout max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div class="landing-demo-intro">
+              <h2 id="walkthrough-title">See Paidagogos <span>in action.</span></h2>
+              <p>Follow one study question from a first explanation to your own notes and outside sources.</p>
 
-            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">
-              Ask. Understand. <span class="text-mint">Master.</span>
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-
-            <div
-              class="relative p-7 rounded-2xl border border-teal/10 bg-primary/50"
-            >
-              <span class="text-5xl font-semibold text-teal/20"> 01 </span>
-
-              <h3 class="mt-6 text-xl font-semibold">Ask</h3>
-
-              <p class="mt-3 text-sm text-secondary-text leading-relaxed">
-                Start with a question, a problem, or something you simply don't
-                understand yet.
-              </p>
+              <nav class="landing-demo-nav" aria-label="Walkthrough steps">
+                <a href="#demo-chat">Ask a question</a>
+                <a href="#demo-document">Use your notes</a>
+                <a href="#demo-search">Check the web</a>
+              </nav>
+              <div class="landing-demo-progress" aria-hidden="true"><span></span></div>
             </div>
 
-            
+            <div class="landing-demo-scenes">
+              <article id="demo-chat" class="landing-demo-card" aria-label="Sample study chat">
+                <header class="landing-demo-card-header flex items-center gap-3">
+                  <img src="Assets/logo.svg" alt="" width="30" height="30" />
+                  <h3>Study chat</h3>
+                </header>
+                <div class="landing-demo-thread">
+                  <p class="landing-demo-question">Why does binary search take O(log n)?</p>
+                  <div class="landing-demo-answer">
+                    <p>Each comparison cuts the number of candidates in half. With 16 items, four halvings leave just one candidate.</p>
+                    <p class="landing-demo-halves" role="img" aria-label="16, then 8, then 4, then 2, then 1">
+                      <span>16</span><span>8</span><span>4</span><span>2</span><span>1</span>
+                    </p>
+                    <p class="landing-demo-followup">Try it with 32 items. How many halvings would that take?</p>
+                  </div>
+                </div>
+              </article>
 
-            <div
-              class="relative p-7 rounded-2xl border border-teal/10 bg-primary/50"
-            >
-              <span class="text-5xl font-semibold text-teal/20"> 02 </span>
+              <article id="demo-document" class="landing-demo-card" aria-label="Sample question about an uploaded document">
+                <header class="landing-demo-card-header flex items-center gap-3">
+                  <img src="Assets/logo.svg" alt="" width="30" height="30" />
+                  <h3>Document Q&amp;A</h3>
+                </header>
+                <div class="landing-demo-thread">
+                  <div class="landing-demo-question">
+                    <span class="landing-demo-file">algorithms-notes.pdf</span>
+                    <p>According to my notes, when can I use binary search?</p>
+                  </div>
+                  <div class="landing-demo-answer">
+                    <p>Here’s the relevant passage from your notes.</p>
+                    <blockquote>Binary search works on sorted data. Compare the target with the middle item and continue in the half where the target could still be.</blockquote>
+                  </div>
+                </div>
+              </article>
 
-              <h3 class="mt-6 text-xl font-semibold">Understand</h3>
-
-              <p class="mt-3 text-sm text-secondary-text leading-relaxed">
-                Explore the idea through explanations, examples, questions, and
-                conversation.
-              </p>
-            </div>
-
-            
-
-            <div
-              class="relative p-7 rounded-2xl border border-teal/10 bg-primary/50"
-            >
-              <span class="text-5xl font-semibold text-teal/20"> 03 </span>
-
-              <h3 class="mt-6 text-xl font-semibold">Master</h3>
-
-              <p class="mt-3 text-sm text-secondary-text leading-relaxed">
-                Practice what you've learned and turn understanding into
-                knowledge you can actually use.
-              </p>
+              <article id="demo-search" class="landing-demo-card" aria-label="Sample Quick Search">
+                <header class="landing-demo-card-header flex items-center gap-3">
+                  <img src="Assets/logo.svg" alt="" width="30" height="30" />
+                  <h3>Quick Search</h3>
+                </header>
+                <div class="landing-demo-thread">
+                  <p class="landing-demo-question">Where can I see binary search used in Python?</p>
+                  <div class="landing-demo-answer">
+                    <p>Python’s <code>bisect</code> module uses bisection to find where a value belongs in a sorted list. The documentation includes search and insertion examples you can try.</p>
+                    <a class="landing-demo-source" href="https://docs.python.org/3/library/bisect.html" target="_blank" rel="noopener noreferrer">Python documentation <span aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
         </div>
       </section>
 
 
-
-      <section id="get-started" class="scroll-reveal relative py-24 sm:py-32 overflow-hidden">
+      <section id="get-started" class="relative py-24 sm:py-32 overflow-hidden">
         <div
           class="absolute inset-0 bg-primary/60 border-y border-teal/10"
         ></div>
 
         <div
-          class="absolute left-1/2 -translate-x-1/2 w-125 h-75 bg-mint/5 blur-[120px]"
+          class="absolute left-1/2 -translate-x-1/2 w-125 h-75 bg-mint/5 blur-[120px] pointer-events-none"
+          data-parallax="-55"
         ></div>
 
-        <div class="relative max-w-3xl mx-auto px-5 text-center">
+        <div class="relative max-w-3xl mx-auto px-5 text-center" data-scroll-reveal>
           <div class="w-14 h-14 mx-auto mb-7">
             <img src="Assets/logo.svg" alt="Paidagogos" class="w-full h-full" />
           </div>
@@ -729,7 +742,7 @@
           </p>
 
           <a
-            href="Pages/chat.html?v=3"
+            href="Pages/chat.html?v=5"
             class="inline-flex items-center gap-2 mt-8 px-7 py-3.5 rounded-xl bg-mint text-b-navy font-semibold text-sm hover:bg-teal hover:text-body-text transition-all duration-200"
           >
             Start learning
@@ -781,41 +794,10 @@
     </main>
 
 
-    <script>
-      const mobileMenuButton = document.getElementById("mobileMenuButton");
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" crossorigin="anonymous"></script>
+    <script defer src="Js/landing.js?v=2"></script>
 
-      const mobileMenu = document.getElementById("mobileMenu");
-
-      mobileMenuButton.addEventListener("click", () => {
-        mobileMenu.classList.toggle("hidden");
-      });
-
-      document.querySelectorAll("#mobileMenu a").forEach((link) => {
-        link.addEventListener("click", () => {
-          mobileMenu.classList.add("hidden");
-        });
-      });
-
-      const revealElements = document.querySelectorAll(".scroll-reveal");
-
-      const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          threshold: 0.42
-        });
-        
-        revealElements.forEach((element) => {
-          revealObserver.observe(element);
-        });
-
-
-    </script>
   </body>
 </html>

@@ -1,4 +1,30 @@
+import MarkdownIt from "../../Vendor/markdown-it/markdown-it-15.0.3.mjs";
+
 const assistantLogo = new URL("../../../Assets/logo.svg", import.meta.url);
+const markdown = new MarkdownIt({ html: false, breaks: true });
+
+markdown.validateLink = (url) => /^https?:\/\//i.test(url);
+markdown.renderer.rules.image = (tokens, index, options, env, renderer) => {
+    const alt = renderer.renderInlineAsText(tokens[index].children, options, env);
+    return markdown.utils.escapeHtml(alt);
+};
+
+function renderMarkdown(bubble, content) {
+    bubble.classList.add("chat-markdown");
+    bubble.innerHTML = markdown.render(content);
+
+    for (const link of bubble.querySelectorAll("a")) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+    }
+
+    for (const table of bubble.querySelectorAll("table")) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "chat-markdown-table";
+        table.before(wrapper);
+        wrapper.append(table);
+    }
+}
 
 export function createChatMessage(role, content, sources = []) {
     const human = role === "human";
@@ -26,7 +52,11 @@ export function createChatMessage(role, content, sources = []) {
 
     const bubble = document.createElement("div");
     bubble.className = "chat_message chat-message-bubble";
-    bubble.append(content);
+    if (role === "ai" && typeof content === "string") {
+        renderMarkdown(bubble, content);
+    } else {
+        bubble.append(content);
+    }
 
     body.append(name, bubble);
     if (sources?.length) {

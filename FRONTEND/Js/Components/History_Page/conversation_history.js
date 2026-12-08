@@ -1,5 +1,5 @@
 import { fetchConversations } from "../../Api/conversations.js";
-import { conversationHref, renderSidebarList, showSidebarError } from "../Chat_Page/navbar.js?v=3";
+import { conversationHref, renderSidebarList, showSidebarError } from "../Chat_Page/navbar.js?v=5";
 
 const list = document.getElementById("historybar");
 const filter = document.getElementById("historyFilter");

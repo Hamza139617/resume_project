@@ -2,8 +2,8 @@ import { sendChatMessage } from "../../Api/message.js?v=4";
 import { createConversation } from "../../Api/conversations.js";
 import { conversationSelection, currentConversationId, setCurrentConversation } from "../../State/currentConversation.js?v=3";
 import { currentDocument, documentAttachmentEvents } from "../../State/currentDocument.js?v=3";
-import { appendChatMessages, createChatMessage, createTypingIndicator } from "./messageView.js?v=3";
-import { openConversation, refreshSidebar, showSidebarError } from "./navbar.js?v=3";
+import { appendChatMessages, createChatMessage, createTypingIndicator } from "./messageView.js?v=5";
+import { openConversation, refreshSidebar, showSidebarError } from "./navbar.js?v=5";
 
 const input = document.getElementById("searchBox");
 const sendButton = document.getElementById("sendMessageButton");

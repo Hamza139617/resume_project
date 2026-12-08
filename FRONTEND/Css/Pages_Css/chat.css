@@ -434,6 +434,116 @@
     color: #f0c4b3;
 }
 
+.chat-markdown {
+    white-space: normal;
+}
+
+.chat-markdown > * + * {
+    margin-top: 0.8rem;
+}
+
+.chat-markdown :is(h1, h2, h3, h4, h5, h6) {
+    color: #f2f7fc;
+    font-weight: 680;
+    line-height: 1.35;
+}
+
+.chat-markdown h1 { font-size: 1.35em; }
+.chat-markdown h2 { font-size: 1.22em; }
+.chat-markdown h3 { font-size: 1.1em; }
+.chat-markdown :is(h4, h5, h6) { font-size: 1em; }
+
+.chat-markdown :is(ol, ul) {
+    padding-inline-start: 1.45em;
+}
+
+.chat-markdown ul { list-style: disc; }
+.chat-markdown ul ul { list-style: circle; }
+.chat-markdown ol { list-style: decimal; }
+
+.chat-markdown li + li,
+.chat-markdown li > :is(ol, ul, p) + * {
+    margin-top: 0.28em;
+}
+
+.chat-markdown li::marker {
+    color: var(--chat-muted);
+}
+
+.chat-markdown a {
+    color: #9ef2e1;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.chat-markdown a:hover {
+    color: var(--chat-text);
+}
+
+.chat-markdown blockquote {
+    padding-inline-start: 0.8em;
+    border-inline-start: 2px solid #396779;
+    color: #bbccdf;
+}
+
+.chat-markdown blockquote > * + * {
+    margin-top: 0.65em;
+}
+
+.chat-markdown hr {
+    border-color: #2b4359;
+}
+
+.chat-markdown code {
+    font-size: 0.9em;
+}
+
+.chat-markdown :not(pre) > code {
+    padding: 0.12em 0.32em;
+    border-radius: 0.28rem;
+    background: #173248;
+    color: #c7f5ee;
+    overflow-wrap: anywhere;
+}
+
+.chat-markdown pre,
+.chat-markdown-table {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid #2b4359;
+    border-radius: 0.52rem;
+}
+
+.chat-markdown pre {
+    padding: 0.72rem 0.85rem;
+    background: #071423;
+    line-height: 1.5;
+    white-space: pre;
+    overflow-wrap: normal;
+}
+
+.chat-markdown table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+    overflow-wrap: normal;
+}
+
+.chat-markdown :is(th, td) {
+    padding: 0.45rem 0.65rem;
+    border-bottom: 1px solid #2b4359;
+    text-align: start;
+}
+
+.chat-markdown th {
+    background: #173248;
+    color: #ecf5fb;
+}
+
+.chat-markdown tbody tr:last-child td {
+    border-bottom: 0;
+}
+
 .chat-message .typing-dots {
     min-height: 1.45rem;
     vertical-align: middle;
