@@ -438,6 +438,13 @@
     white-space: normal;
 }
 
+.chat-markdown .katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.3rem;
+}
+
 .chat-markdown > * + * {
     margin-top: 0.8rem;
 }

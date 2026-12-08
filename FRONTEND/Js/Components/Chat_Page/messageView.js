@@ -1,7 +1,9 @@
 import MarkdownIt from "../../Vendor/markdown-it/markdown-it-15.0.3.mjs";
+import { addChatMath } from "./chatMath.js";
 
 const assistantLogo = new URL("../../../Assets/logo.svg", import.meta.url);
 const markdown = new MarkdownIt({ html: false, breaks: true });
+markdown.use(addChatMath);
 
 markdown.validateLink = (url) => /^https?:\/\//i.test(url);
 markdown.renderer.rules.image = (tokens, index, options, env, renderer) => {

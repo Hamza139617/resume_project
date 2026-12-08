@@ -1,7 +1,7 @@
 import { createConversation, fetchConversations, fetchConversationMessages } from "../../Api/conversations.js";
 import { conversationSelection, currentConversationId, setCurrentConversation } from "../../State/currentConversation.js?v=3";
 import { clearCurrentDocument } from "../../State/currentDocument.js?v=3";
-import { showChatMessages } from "./messageView.js?v=5";
+import { showChatMessages } from "./messageView.js?v=6";
 
 const logoButton = document.getElementById("logo-btn");
 const sidebar = document.getElementById("sidebar");
@@ -12,7 +12,7 @@ const chatPage = document.getElementById("chatMessages");
 let sidebarNeedsRetry = false;
 
 export function conversationHref(id) {
-    const url = new URL("../../../Pages/chat.html?v=5", import.meta.url);
+    const url = new URL("../../../Pages/chat.html?v=6", import.meta.url);
     url.searchParams.set("conversation", id);
     return url.href;
 }
