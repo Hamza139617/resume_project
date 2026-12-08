@@ -1,803 +1,215 @@
 <!doctype html>
 <html lang="en" class="landing-root">
-  <head>
-    <meta charset="UTF-8" />
-
-    <title>Paidagogos — Your AI Study Companion</title>
-
-    <meta
-      name="description"
-      content="Paidagogos is your intelligent study companion, helping you understand, practice, and master what you learn."
-    />
-
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#030b1a" />
-
-    <link href="Css/output.css" rel="stylesheet" />
-
-    <link rel="icon" type="image/png" href="Assets/favicon_3.png" />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="stylesheet" href="Css/Pages_Css/index.css?v=2" />
-    
-
-  </head>
-
-  <body class="landing-page bg-b-navy text-body-text antialiased">
-
-
-    <header class="fixed top-0 left-0 right-0 z-50" data-site-header>
-      <nav class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-5" aria-label="Main navigation">
-        <div
-          class="flex items-center justify-between h-16 px-4 sm:px-6 bg-primary/80 backdrop-blur-xl border border-teal/10 rounded-2xl"
-        >
-          
-
-          <a href="#top" class="flex items-center gap-3">
-            <div class="w-9 h-9 sm:w-10 sm:h-10">
-              <img
-                src="Assets/logo.svg"
-                alt="Paidagogos logo"
-                class="w-full h-full"
-              />
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07111b">
+    <meta name="description" content="Paidagogos helps you study through conversation, ask questions about your notes, and check sources on the web.">
+    <title>Paidagogos · An AI study companion</title>
+    <link rel="icon" type="image/png" href="Assets/favicon_3.png">
+    <link rel="stylesheet" href="Css/output.css">
+    <link rel="stylesheet" href="Css/Pages_Css/index.css?v=3">
+</head>
+<body class="landing-page antialiased">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="site-header" data-site-header>
+        <div class="landing-shell nav-shell">
+            <a href="#top" class="landing-brand" aria-label="Paidagogos home">
+                <img src="Assets/logo.svg" alt="" width="34" height="34">
+                <strong>Paidagogos</strong>
+            </a>
+            <nav id="mobileMenu" class="landing-navigation" aria-label="Main navigation">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">Walkthrough</a>
+                <a href="#about">About</a>
+                <a href="Pages/history.html?v=5">History</a>
+            </nav>
+            <div class="nav-actions flex items-center gap-3">
+                <a class="landing-button landing-button-small" href="Pages/chat.html?v=5">Open chat <span aria-hidden="true">↗&#xfe0e;</span></a>
+                <button id="mobileMenuButton" class="landing-menu-button" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle navigation">
+                    <span aria-hidden="true"></span><span aria-hidden="true"></span>
+                </button>
             </div>
-
-            <span
-              class="text-body-text font-semibold text-base sm:text-lg tracking-tight"
-            >
-              Paidagogos
-            </span>
-          </a>
-
-          
-
-          <div class="hidden md:flex items-center gap-8">
-            <a
-              href="#features"
-              class="text-secondary-text hover:text-body-text text-sm transition-colors"
-            >
-              Features
-            </a>
-
-            <a
-              href="#how-it-works"
-              class="text-secondary-text hover:text-body-text text-sm transition-colors"
-            >
-              How it works
-            </a>
-
-            <a
-              href="#about"
-              class="text-secondary-text hover:text-body-text text-sm transition-colors"
-            >
-              About
-            </a>
-            <a href="Pages/chat.html?v=5"
-            class="text-secondary-text hover:text-body-text text-sm transition-colors"
-            >
-            Chat
-            </a>
-            <a href="Pages/history.html?v=5"
-            class="text-secondary-text hover:text-body-text text-sm transition-colors"
-            >
-            History
-          </a>
-          </div>
-
-          
-
-          <a
-            href="Pages/authentication.html"
-            class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg bg-mint text-b-navy text-sm font-semibold hover:bg-teal hover:text-body-text transition-all duration-200"
-          >
-            Sign up
-
-            <svg
-              class="w-4 h-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M5 12h14M13 6l6 6-6 6"
-              />
-            </svg>
-          </a>
-
-          
-
-          <button
-            type="button"
-            id="mobileMenuButton"
-            class="md:hidden p-2 text-secondary-text hover:text-body-text"
-            aria-label="Toggle navigation"
-            aria-controls="mobileMenu"
-            aria-expanded="false"
-          >
-            <svg
-              class="w-6 h-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="1.5"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-          </button>
         </div>
-
-
-
-        <div
-          id="mobileMenu"
-          class="hidden md:hidden mt-2 p-4 bg-primary border border-teal/10 rounded-2xl"
-        >
-          <div class="flex flex-col gap-2">
-            <a
-              href="#features"
-              class="px-4 py-3 rounded-lg text-secondary-text hover:text-body-text hover:bg-teal/10 transition"
-            >
-              Features
-            </a>
-
-            <a
-              href="#how-it-works"
-              class="px-4 py-3 rounded-lg text-secondary-text hover:text-body-text hover:bg-teal/10 transition"
-            >
-              How it works
-            </a>
-
-            <a
-              href="#about"
-              class="px-4 py-3 rounded-lg text-secondary-text hover:text-body-text hover:bg-teal/10 transition"
-            >
-              About
-            </a>
-
-              <a
-              href="Pages/chat.html?v=5"
-              class="px-4 py-3 rounded-lg text-secondary-text hover:text-body-text hover:bg-teal/10 transition"
-            >
-              Chat
-            </a>
-
-              <a
-              href="Pages/history.html?v=5"
-              class="px-4 py-3 rounded-lg text-secondary-text hover:text-body-text hover:bg-teal/10 transition"
-            >
-              History
-            </a>
-
-            <a
-              href="Pages/authentication.html"
-              class="mt-2 px-4 py-3 rounded-lg bg-mint text-b-navy text-center font-semibold"
-            >
-              Sign up
-            </a>
-          </div>
-        </div>
-      </nav>
     </header>
 
-
-
-    <main id="top">
-      <section
-        class="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden"
-        data-hero
-      >
-        <!-- for the background glow effect   -->
-
-        <div
-          class="absolute top-20 left-1/2 -translate-x-1/2 w-125 h-125 sm:w-175 sm:h-175 rounded-full bg-teal/10 blur-[140px] pointer-events-none"
-          data-parallax="105"
-        ></div>
-
-        <div
-          class="absolute top-[30%] right-50 w-100 h-100 rounded-full bg-mint/5 blur-[120px] pointer-events-none"
-          data-parallax="-60"
-        ></div>
-
-        <!-- subtle gird part -->
-
-        <div
-          class="absolute inset-0 opacity-[0.035] pointer-events-none"
-          data-parallax="44"
-          style="
-            background-image:
-              linear-gradient(#278ea5 1px, transparent 1px),
-              linear-gradient(90deg, #278ea5 1px, transparent 1px);
-            background-size: 60px 60px;
-          "
-        ></div>
-
-        <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full">
-          
-
-          <div class="max-w-4xl mx-auto text-center">
-            
-
-            <div
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-teal/20 bg-primary/60 backdrop-blur-sm mb-7"
-              data-hero-intro
-            >
-              <span
-                class="w-1.5 h-1.5 rounded-full bg-mint shadow-[0_0_10px_rgba(33,230,193,0.8)]"
-              ></span>
-
-              <span
-                class="text-secondary-text text-xs sm:text-sm tracking-wide"
-              >
-                YOUR AI STUDY COMPANION
-              </span>
-            </div>
-
-            
-
-            <h1
-              class="landing-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight"
-            >
-              <span class="landing-title-mask"><span data-hero-line>Learn with clarity.</span></span>
-              <span class="landing-title-mask text-mint"><span data-hero-line>Grow with confidence.</span></span>
-            </h1>
-
-            
-
-            <p
-              class="max-w-2xl mx-auto mt-7 text-base sm:text-lg text-secondary-text leading-relaxed"
-              data-hero-intro
-            >
-              Paidagogos is your intelligent companion for learning — helping
-              you understand difficult concepts, practice what you know, and
-              move forward with confidence.
-            </p>
-
-            <!-- call to action buttons -->
-
-            <div
-              class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-9"
-              data-hero-intro
-            >
-              <a
-                href="Pages/chat.html?v=5"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-mint text-b-navy font-semibold text-sm hover:bg-teal hover:text-body-text transition-all duration-200 shadow-[0_0_30px_rgba(33,230,193,0.12)]"
-              >
-                Start learning
-
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M5 12h14M13 6l6 6-6 6"
-                  />
-                </svg>
-              </a>
-
-              <a
-                href="#how-it-works"
-                class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-teal/20 bg-primary/50 text-body-text font-medium text-sm hover:bg-teal/10 hover:border-teal/40 transition-all duration-200"
-              >
-                Watch the walkthrough
-              </a>
-            </div>
-          </div>
-
-
-
-          <div class="relative max-w-5xl mx-auto mt-16 sm:mt-20" data-hero-preview>
-            <!-- OUTER GLOW -->
-
-            <div
-              class="absolute inset-0 bg-teal/10 blur-[80px] rounded-full pointer-events-none"
-            ></div>
-
-            <!-- APP WINDOW -->
-
-            <div
-              class="landing-preview relative bg-primary border border-teal/20 rounded-2xl overflow-hidden shadow-2xl"
-            >
-              <!-- WINDOW HEADER -->
-
-              <div class="h-12 px-4 flex items-center border-b border-teal/10">
-                <div class="flex gap-1.5">
-                  <span
-                    class="w-2.5 h-2.5 rounded-full bg-secondary-text/40"
-                  ></span>
-
-                  <span
-                    class="w-2.5 h-2.5 rounded-full bg-secondary-text/30"
-                  ></span>
-
-                  <span
-                    class="w-2.5 h-2.5 rounded-full bg-secondary-text/20"
-                  ></span>
+    <main id="top" tabindex="-1">
+        <section class="landing-hero" aria-labelledby="hero-title" data-hero>
+            <div class="landing-shell hero-layout">
+                <div class="hero-copy" data-hero-copy>
+                    <div>
+                        <p class="landing-kicker">Your AI study companion</p>
+                        <h1 id="hero-title">
+                            <span data-hero-reveal>Make it</span>
+                            <em data-hero-reveal>make sense.</em>
+                        </h1>
+                        <p class="hero-description" data-hero-reveal>Work through difficult ideas, ask questions about your notes, and follow the sources behind an answer.</p>
+                        <div class="hero-actions flex items-center gap-3" data-hero-reveal>
+                            <a class="landing-button" href="Pages/chat.html?v=5">Start learning <span aria-hidden="true">↗&#xfe0e;</span></a>
+                            <a class="landing-text-link" href="#how-it-works">See it in action <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </div>
                 </div>
 
-                <div
-                  class="absolute left-1/2 -translate-x-1/2 flex items-center gap-2"
-                >
-                  <div class="w-5 h-5">
-                    <img src="Assets/logo.svg" alt="" class="w-full h-full" />
-                  </div>
-
-                  <span class="text-xs text-secondary-text"> Paidagogos </span>
+                <div class="hero-art" data-hero-art>
+                    <div class="hero-orbit" aria-hidden="true" data-parallax="orbit"></div>
+                    <figure class="hero-photo">
+                        <img src="Assets/landing-study.webp" width="1440" height="1080" fetchpriority="high"
+                            alt="An open notebook and books on a desk in blue evening light" data-parallax="photo">
+                    </figure>
+                    <div class="hero-example" data-parallax="card">
+                        <div class="example-label flex items-center gap-2">
+                            <img src="Assets/logo.svg" alt="" width="28" height="28">
+                            <span>Paidagogos</span>
+                        </div>
+                        <p>“Think of recursion as solving a smaller version of the same problem.”</p>
+                    </div>
                 </div>
-              </div>
-
-              <!-- APP CONTENT -->
-
-              <div class="min-h-75 sm:min-h-105 flex">
-                <!-- SIDEBAR -->
-
-                <aside
-                  class="hidden sm:flex w-48 lg:w-56 border-r border-teal/10 p-4 flex-col"
-                >
-                  <div class="flex items-center gap-2 mb-7">
-                    <div
-                      class="w-8 h-8 rounded-lg flex items-center justify-center"
-                    >
-                      <img src="Assets/logo.svg" alt="" class="w-full h-full" />
-                    </div>
-
-                    <span class="text-sm font-semibold"> Paidagogos </span>
-                  </div>
-
-                  <div class="space-y-1">
-                    <div
-                      class="flex items-center gap-2 px-3 py-2 rounded-lg bg-teal/10 text-body-text text-xs"
-                    >
-                      <span class="text-mint">◌</span>
-
-                      Chat
-                    </div>
-
-                    <div
-                      class="flex items-center gap-2 px-3 py-2 text-secondary-text text-xs"
-                    >
-                      <span>◷</span>
-
-                      History
-                    </div>
-
-                    <div
-                      class="flex items-center gap-2 px-3 py-2 text-secondary-text text-xs"
-                    >
-                      <span>⌂</span>
-
-                      Home
-                    </div>
-                  </div>
-                </aside>
-
-                <!-- chat window showcase part-->
-
-                <div class="flex-1 flex flex-col p-5 sm:p-8">
-                  <div
-                    class="flex-1 flex flex-col justify-center items-center text-center"
-                  >
-                    <h2 class="text-xl sm:text-2xl font-semibold">
-                      What are we studying today?
-                    </h2>
-
-                    <p class="text-secondary-text text-xs sm:text-sm mt-2">
-                      Get an explanation and work through an example.
-                    </p>
-
-                    <!-- fake chat part -->
-
-                    <div class="w-full max-w-xl mt-8 space-y-3 text-left">
-                      <div
-                        class="ml-auto max-w-[75%] px-4 py-3 rounded-xl bg-teal/10 border border-teal/10"
-                      >
-                        <p class="text-xs text-body-text">
-                          Explain recursion in simple terms.
-                        </p>
-                      </div>
-
-                      <div
-                        class="max-w-[85%] px-4 py-3 rounded-xl bg-b-navy border border-teal/10"
-                      >
-                        <p class="text-xs leading-relaxed text-secondary-text">
-                          Think of recursion as solving a smaller version of the
-                          same problem until you reach a simple case...
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  
-
-                  <div class="w-full max-w-2xl mx-auto">
-                    <div
-                      class="flex items-center gap-3 bg-b-navy border border-teal/20 rounded-xl px-4 py-3"
-                    >
-                      <span class="text-secondary-text text-sm">
-                        Ask your study assistant anything...
-                      </span>
-
-                      <div
-                        class="ml-auto w-8 h-8 rounded-full bg-mint flex items-center justify-center"
-                      >
-                        <svg
-                          class="w-4 h-4 text-b-navy"
-                          fill="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            d="M3.4 20.6l17.45-8.4a1 1 0 000-1.8L3.4 1.9a1 1 0 00-1.4 1.15L4.5 12 2 19.45a1 1 0 001.4 1.15z"
-                          />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-
-      <section id="about" class="py-24 sm:py-32">
-        <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center">
-          <p
-            class="text-mint text-xs font-semibold tracking-[0.2em] uppercase mb-5"
-          >
-            More than an AI chatbot
-          </p>
-
-          <h2
-            class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight"
-            data-scroll-reveal
-          >
-            A companion for the
-            <span class="text-mint">way you learn.</span>
-          </h2>
-
-          <p class="mt-6 text-secondary-text text-base sm:text-lg leading-relaxed" data-scroll-reveal>
-            Learning is not just about getting answers. It's about understanding
-            why, practicing what you know, and building knowledge that stays
-            with you. Paidagogos is designed to be there throughout that
-            journey.
-          </p>
-        </div>
-      </section>
-
-
-      <!-- feature ssection -->
-
-
-      <section
-        id="features"
-        class="py-24 sm:py-32 border-y border-teal/10 bg-primary/30"
-      >
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <!-- SECTION HEADING -->
-
-          <div class="max-w-2xl mb-14" data-scroll-reveal>
-            <p
-              class="text-mint text-xs font-semibold tracking-[0.2em] uppercase mb-4"
-            >
-              Built for learning
-            </p>
-
-            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">
-              Everything you need to
-              <span class="text-mint">learn better.</span>
-            </h2>
-
-            <p class="mt-4 text-secondary-text leading-relaxed">
-              From understanding difficult concepts to reviewing what you've
-              already learned, Paidagogos adapts to your study flow.
-            </p>
-          </div>
-
-          <!-- feature part -->
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" data-feature-grid>
-            
-
-            <article
-              class="group p-6 rounded-2xl bg-primary border border-teal/10 hover:border-teal/30 transition-all duration-300"
-            >
-              <div
-                class="w-11 h-11 rounded-xl bg-teal/10 flex items-center justify-center text-mint mb-6"
-              >
-                <svg
-                  class="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M8 10h8M8 14h5M21 12c0 4.97-4.03 9-9 9-1.5 0-2.9-.37-4.15-1.02L3 21l1.05-3.68A8.96 8.96 0 013 12c0-4.97 4.03-9 9-9s9 4.03 9 9z"
-                  />
-                </svg>
-              </div>
-
-              <h3 class="font-semibold text-lg mb-2">
-                Learn through conversation
-              </h3>
-
-              <p class="text-sm text-secondary-text leading-relaxed">
-                Ask questions naturally and explore ideas through meaningful
-                conversations.
-              </p>
-            </article>
-
-            
-
-            <article
-              class="group p-6 rounded-2xl bg-primary border border-teal/10 hover:border-teal/30 transition-all duration-300"
-            >
-              <div
-                class="w-11 h-11 rounded-xl bg-teal/10 flex items-center justify-center text-mint mb-6"
-              >
-                <svg
-                  class="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M12 6v6l4 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              </div>
-
-              <h3 class="font-semibold text-lg mb-2">
-                Keep your learning history
-              </h3>
-
-              <p class="text-sm text-secondary-text leading-relaxed">
-                Revisit previous conversations and continue learning without
-                starting from zero.
-              </p>
-            </article>
-
-            
-
-            <article
-              class="group p-6 rounded-2xl bg-primary border border-teal/10 hover:border-teal/30 transition-all duration-300"
-            >
-              <div
-                class="w-11 h-11 rounded-xl bg-teal/10 flex items-center justify-center text-mint mb-6"
-              >
-                <svg
-                  class="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"
-                  />
-                </svg>
-              </div>
-
-              <h3 class="font-semibold text-lg mb-2">
-                Understand difficult concepts
-              </h3>
-
-              <p class="text-sm text-secondary-text leading-relaxed">
-                Break complicated subjects into explanations that actually make
-                sense.
-              </p>
-            </article>
-
-            
-
-            <article
-              class="group p-6 rounded-2xl bg-primary border border-teal/10 hover:border-teal/30 transition-all duration-300"
-            >
-              <div
-                class="w-11 h-11 rounded-xl bg-teal/10 flex items-center justify-center text-mint mb-6"
-              >
-                <svg
-                  class="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M9 12l2 2 4-4M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"
-                  />
-                </svg>
-              </div>
-
-              <h3 class="font-semibold text-lg mb-2">Study with confidence</h3>
-
-              <p class="text-sm text-secondary-text leading-relaxed">
-                Get explanations, examples, and guidance while staying in
-                control of your learning.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-
-      <!-- how it works section  -->
-
-
-      <section id="how-it-works" class="landing-demo" aria-labelledby="walkthrough-title">
-        <div class="landing-demo-stage" data-tour-stage>
-          <div class="landing-demo-layout max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-            <div class="landing-demo-intro">
-              <h2 id="walkthrough-title">See Paidagogos <span>in action.</span></h2>
-              <p>Follow one study question from a first explanation to your own notes and outside sources.</p>
-
-              <nav class="landing-demo-nav" aria-label="Walkthrough steps">
-                <a href="#demo-chat">Ask a question</a>
-                <a href="#demo-document">Use your notes</a>
-                <a href="#demo-search">Check the web</a>
-              </nav>
-              <div class="landing-demo-progress" aria-hidden="true"><span></span></div>
             </div>
 
-            <div class="landing-demo-scenes">
-              <article id="demo-chat" class="landing-demo-card" aria-label="Sample study chat">
-                <header class="landing-demo-card-header flex items-center gap-3">
-                  <img src="Assets/logo.svg" alt="" width="30" height="30" />
-                  <h3>Study chat</h3>
+            <div class="landing-shell hero-links" aria-label="Explore study tools">
+                <a href="#demo-ask"><span>Study chat</span><span aria-hidden="true">↘&#xfe0e;</span></a>
+                <a href="#demo-notes"><span>Document Q&amp;A</span><span aria-hidden="true">↘&#xfe0e;</span></a>
+                <a href="#demo-search"><span>Quick Search</span><span aria-hidden="true">↘&#xfe0e;</span></a>
+            </div>
+        </section>
+
+        <section id="features" class="landing-features section-space" aria-labelledby="features-title">
+            <div class="landing-shell">
+                <header class="landing-section-heading" data-scroll-fade>
+                    <p class="landing-kicker">Study tools</p>
+                    <h2 id="features-title">The right tool<br>for the <em>question.</em></h2>
+                    <p>Start with a conversation. Bring in your documents or outside sources as the question calls for them.</p>
                 </header>
-                <div class="landing-demo-thread">
-                  <p class="landing-demo-question">Why does binary search take O(log n)?</p>
-                  <div class="landing-demo-answer">
-                    <p>Each comparison cuts the number of candidates in half. With 16 items, four halvings leave just one candidate.</p>
-                    <p class="landing-demo-halves" role="img" aria-label="16, then 8, then 4, then 2, then 1">
-                      <span>16</span><span>8</span><span>4</span><span>2</span><span>1</span>
-                    </p>
-                    <p class="landing-demo-followup">Try it with 32 items. How many halvings would that take?</p>
-                  </div>
+                <div class="feature-grid">
+                    <article class="feature-card feature-chat" data-scroll-fade>
+                        <div class="feature-visual feature-dialogue" aria-label="Example study prompt and reply">
+                            <span class="sample-question">Can you show me an example?</span>
+                            <span class="sample-answer">Let’s work through a smaller problem.</span>
+                        </div>
+                        <h3>Learn through conversation</h3>
+                        <p>Ask for a simpler explanation, a worked example, or a practice question that checks what you understood.</p>
+                    </article>
+                    <article class="feature-card feature-notes" data-scroll-fade>
+                        <div class="feature-visual feature-paper" aria-hidden="true">
+                            <div class="paper-sheet">
+                                <span>Lecture notes.pdf</span><i></i><i></i><i></i>
+                            </div>
+                        </div>
+                        <h3>Ask your notes</h3>
+                        <p>Upload a PDF, DOCX, or TXT file. Paidagogos finds the passage that answers your question and quotes it back.</p>
+                    </article>
+                    <article class="feature-card feature-search" data-scroll-fade>
+                        <div class="feature-visual feature-sources" aria-hidden="true">
+                            <span>Search the web</span><span>Open the source <i>↗&#xfe0e;</i></span>
+                        </div>
+                        <h3>Check the web</h3>
+                        <p>Use Quick Search to look up outside information and open the sources alongside the answer.</p>
+                    </article>
                 </div>
-              </article>
-
-              <article id="demo-document" class="landing-demo-card" aria-label="Sample question about an uploaded document">
-                <header class="landing-demo-card-header flex items-center gap-3">
-                  <img src="Assets/logo.svg" alt="" width="30" height="30" />
-                  <h3>Document Q&amp;A</h3>
-                </header>
-                <div class="landing-demo-thread">
-                  <div class="landing-demo-question">
-                    <span class="landing-demo-file">algorithms-notes.pdf</span>
-                    <p>According to my notes, when can I use binary search?</p>
-                  </div>
-                  <div class="landing-demo-answer">
-                    <p>Here’s the relevant passage from your notes.</p>
-                    <blockquote>Binary search works on sorted data. Compare the target with the middle item and continue in the half where the target could still be.</blockquote>
-                  </div>
-                </div>
-              </article>
-
-              <article id="demo-search" class="landing-demo-card" aria-label="Sample Quick Search">
-                <header class="landing-demo-card-header flex items-center gap-3">
-                  <img src="Assets/logo.svg" alt="" width="30" height="30" />
-                  <h3>Quick Search</h3>
-                </header>
-                <div class="landing-demo-thread">
-                  <p class="landing-demo-question">Where can I see binary search used in Python?</p>
-                  <div class="landing-demo-answer">
-                    <p>Python’s <code>bisect</code> module uses bisection to find where a value belongs in a sorted list. The documentation includes search and insertion examples you can try.</p>
-                    <a class="landing-demo-source" href="https://docs.python.org/3/library/bisect.html" target="_blank" rel="noopener noreferrer">Python documentation <span aria-hidden="true">↗</span></a>
-                  </div>
-                </div>
-              </article>
             </div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-
-      <section id="get-started" class="relative py-24 sm:py-32 overflow-hidden">
-        <div
-          class="absolute inset-0 bg-primary/60 border-y border-teal/10"
-        ></div>
-
-        <div
-          class="absolute left-1/2 -translate-x-1/2 w-125 h-75 bg-mint/5 blur-[120px] pointer-events-none"
-          data-parallax="-55"
-        ></div>
-
-        <div class="relative max-w-3xl mx-auto px-5 text-center" data-scroll-reveal>
-          <div class="w-14 h-14 mx-auto mb-7">
-            <img src="Assets/logo.svg" alt="Paidagogos" class="w-full h-full" />
-          </div>
-
-          <h2
-            class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight"
-          >
-            Your learning journey
-            <span class="text-mint">starts here.</span>
-          </h2>
-
-          <p class="mt-5 text-secondary-text text-base sm:text-lg">
-            Meet Paidagogos — your companion for learning, understanding, and
-            growing.
-          </p>
-
-          <a
-            href="Pages/chat.html?v=5"
-            class="inline-flex items-center gap-2 mt-8 px-7 py-3.5 rounded-xl bg-mint text-b-navy font-semibold text-sm hover:bg-teal hover:text-body-text transition-all duration-200"
-          >
-            Start learning
-
-            <svg
-              class="w-4 h-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M5 12h14M13 6l6 6-6 6"
-              />
-            </svg>
-          </a>
-        </div>
-      </section>
-
-      
-
-      <footer class="border-t border-teal/10">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-8">
-          <div
-            class="flex flex-col sm:flex-row items-center justify-between gap-4"
-          >
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7">
-                <img
-                  src="Assets/logo.svg"
-                  alt="Paidagogos"
-                  class="w-full h-full"
-                />
-              </div>
-
-              <span class="text-sm font-semibold"> Paidagogos </span>
+        <section id="how-it-works" class="landing-walkthrough section-space" aria-labelledby="walkthrough-title">
+            <div class="landing-shell">
+                <header class="landing-section-heading walkthrough-heading" data-scroll-fade>
+                    <p class="landing-kicker">Product walkthrough</p>
+                    <h2 id="walkthrough-title">Follow a question <em>further.</em></h2>
+                    <p>See one study question move from an explanation to your own notes and an outside source.</p>
+                </header>
+                <div class="walkthrough-track" data-demo-track>
+                    <div class="walkthrough-pin" data-demo-pin>
+                        <div class="walkthrough-guide">
+                            <p class="walkthrough-instruction">Scroll through the example or jump to a step.</p>
+                            <nav class="walkthrough-steps" aria-label="Walkthrough steps">
+                                <a href="#demo-ask">Ask<span> a question</span></a>
+                                <a href="#demo-notes" aria-label="Use your notes"><span>Use your </span>notes</a>
+                                <a href="#demo-search">Search<span> the web</span></a>
+                            </nav>
+                            <div class="walkthrough-progress" aria-hidden="true"><span></span></div>
+                        </div>
+                        <div class="demo-window">
+                            <div class="demo-window-bar flex items-center gap-2">
+                                <img src="Assets/logo.svg" alt="" width="26" height="26">
+                                <span>Paidagogos</span>
+                                <span class="demo-window-label">Sample conversation</span>
+                            </div>
+                            <div class="demo-scenes">
+                                <article id="demo-ask" class="demo-scene" aria-labelledby="demo-ask-title">
+                                    <h3 id="demo-ask-title">Study chat</h3>
+                                    <p class="demo-question">Why does binary search take O(log n)?</p>
+                                    <div class="demo-answer">
+                                        <p>Each comparison cuts the candidates in half. With 16 items, four halvings leave one candidate.</p>
+                                        <p class="demo-sequence" aria-label="16, then 8, then 4, then 2, then 1">16 <span>→</span> 8 <span>→</span> 4 <span>→</span> 2 <span>→</span> 1</p>
+                                        <p class="demo-muted">Try it with 32 items. How many halvings would you need?</p>
+                                    </div>
+                                </article>
+                                <article id="demo-notes" class="demo-scene" aria-labelledby="demo-notes-title">
+                                    <h3 id="demo-notes-title">Document Q&amp;A</h3>
+                                    <div class="demo-question"><span class="demo-file">algorithms-notes.pdf</span><p>When can I use binary search?</p></div>
+                                    <div class="demo-answer">
+                                        <p>Your notes explain the condition.</p>
+                                        <blockquote>Binary search works on sorted data. Compare the target with the middle item, then continue in the half that could contain it.</blockquote>
+                                    </div>
+                                </article>
+                                <article id="demo-search" class="demo-scene" aria-labelledby="demo-search-title">
+                                    <h3 id="demo-search-title">Quick Search</h3>
+                                    <p class="demo-question">Where can I see this used in Python?</p>
+                                    <div class="demo-answer">
+                                        <p>Python’s <code>bisect</code> module finds where a value belongs in a sorted list. The documentation includes worked examples.</p>
+                                        <a class="demo-source" href="https://docs.python.org/3/library/bisect.html" target="_blank" rel="noopener noreferrer">Python documentation <span aria-hidden="true">↗&#xfe0e;</span></a>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <p class="text-xs text-secondary-text">
-              Learn with curiosity. Grow with confidence.
-            </p>
+        <section id="about" class="landing-about section-space" aria-labelledby="about-title">
+            <div class="landing-shell about-layout">
+                <div data-scroll-fade>
+                    <p class="landing-kicker">The study habit</p>
+                    <h2 id="about-title">Give a hard idea <em>another pass.</em></h2>
+                </div>
+                <div data-scroll-fade>
+                    <p>Good questions get more specific as you learn. Start with the part that feels unclear, try putting the answer into your own words, then come back to the conversation when it’s time to review.</p>
+                    <a class="landing-text-link" href="Pages/history.html?v=5">Reopen a conversation <span aria-hidden="true">↗&#xfe0e;</span></a>
+                </div>
+            </div>
+        </section>
 
-            <p class="text-xs text-secondary-text">© 2026 Paidagogos</p>
-          </div>
-        </div>
-      </footer>
+        <section id="get-started" class="landing-cta section-space" aria-labelledby="cta-title">
+            <div class="landing-shell cta-content" data-scroll-fade>
+                <h2 id="cta-title">Bring your next <em>question.</em></h2>
+                <a class="landing-button" href="Pages/chat.html?v=5">Open Paidagogos <span aria-hidden="true">↗&#xfe0e;</span></a>
+            </div>
+        </section>
     </main>
 
+    <footer class="landing-footer">
+        <div class="landing-shell footer-layout">
+            <a href="#top" class="landing-brand">
+                <img src="Assets/logo.svg" alt="" width="28" height="28"><strong>Paidagogos</strong>
+            </a>
+            <div class="footer-links flex items-center gap-3">
+                <a href="Pages/chat.html?v=5">Chat</a>
+                <a href="Pages/history.html?v=5">History</a>
+                <a href="Pages/authentication.html">Sign up</a>
+            </div>
+            <p>© 2026 Paidagogos</p>
+        </div>
+    </footer>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" crossorigin="anonymous"></script>
-    <script defer src="Js/landing.js?v=2"></script>
-
-  </body>
+    <script defer src="Js/Vendor/gsap/gsap-3.15.1.min.js"></script>
+    <script defer src="Js/Vendor/gsap/ScrollTrigger-3.15.1.min.js"></script>
+    <script defer src="Js/Vendor/lenis/lenis-1.3.30.min.js"></script>
+    <template id="motion-cdn">
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" data-global="gsap" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" data-global="ScrollTrigger" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" data-global="Lenis" crossorigin="anonymous"></script>
+    </template>
+    <script defer src="Js/landing.js?v=3"></script>
+</body>
 </html>
